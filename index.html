@@ -165,6 +165,33 @@ figcaption{font-size:13.5px;color:var(--soft);padding:10px 2px 0;background:var(
 @media(max-width:860px){.insights,.flows ul,.tg{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}}
 @media(min-width:561px) and (max-width:860px){.flows ul,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* proceso */
+.proc{background:var(--butter);color:#2a0d1c}
+.proc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}
+.proc h2{font-size:clamp(36px,5vw,64px);color:var(--berry)}
+.proc h2 .it{display:block;font-size:.72em;color:#2a0d1c;margin-top:8px}
+.circle{position:relative;max-width:460px;width:100%;margin:0 auto}
+.circle svg{width:100%;height:auto;overflow:visible;display:block}
+.circle span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--butter);padding:6px 14px;border-radius:99px;font-size:clamp(18px,2vw,24px);color:var(--berry);white-space:nowrap}
+.q{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.js .circle:not(.in) .q1{transform:translate(-46px,-46px) rotate(-8deg)}
+.js .circle:not(.in) .q2{transform:translate(46px,-46px) rotate(8deg)}
+.js .circle:not(.in) .q3{transform:translate(46px,46px) rotate(-8deg)}
+.js .circle:not(.in) .q4{transform:translate(-46px,46px) rotate(8deg)}
+.q{transform-box:view-box;transform-origin:200px 200px}
+.q2{transition-delay:.12s}.q3{transition-delay:.24s}.q4{transition-delay:.36s}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.steps li{display:flex;gap:16px;align-items:flex-start}
+.steps i{flex:none;width:40px;height:40px;margin-top:2px}
+.k1{background:#741747;border-radius:40px 0 0 0}.k2{background:#B8D83D;border-radius:0 40px 0 0}.k3{background:#F7F2E9;border-radius:0 0 40px 0}.k4{border:2.5px solid #741747;border-radius:0 0 0 40px}
+.steps h3{font-size:22px;color:var(--berry);margin-bottom:4px}
+.steps p{margin:0;font-size:16px}
+.poppy{position:absolute;right:max(3vw,16px);bottom:0;height:min(62%,560px);width:auto;pointer-events:none;opacity:.95!important;transform:none!important;clip-path:inset(100% 0 0 0);transition:clip-path 2.8s cubic-bezier(.6,0,.2,1)!important}
+.poppy.in{clip-path:inset(0)}
+.about .wrap{position:relative;z-index:1}
+@media(max-width:860px){.proc-grid{grid-template-columns:1fr}.circle{max-width:300px}.steps{grid-template-columns:1fr}.poppy{height:260px;opacity:.35!important}}
+@media(prefers-reduced-motion:reduce){.q{transform:none!important;transition:none}.poppy{clip-path:none;transition:none!important}}
+
 /* about */
 .about{background:var(--berry);color:var(--ivory);position:relative;overflow:hidden}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
@@ -233,7 +260,7 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
 
 <nav aria-label="Secciones">
   <b>Lusi Córdoba</b>
-  <div><a href="#estrategia">Estrategia</a><a href="#email">Email</a><a href="#ads">Ads</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></div>
+  <div><a href="#metodo">Método</a><a href="#estrategia">Estrategia</a><a href="#email">Email</a><a href="#ads">Ads</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <header class="hero band">
@@ -241,7 +268,7 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
     <h1 class="split" aria-label="Lusi Córdoba"><span class="w">Lusi</span> <span class="w">Córdoba</span></h1>
     <p class="role it">Marketing Specialist</p>
     <p class="roles" id="roles"><span class="on">Estrategia</span><span>Campañas</span><span>Diseño</span><span>Analítica</span></p>
-    <p class="lead">Entiendo la marca, detecto la oportunidad en los datos, diseño la pieza y la lanzo. Experiencia en agencia y en marca: redes, paid media, email marketing, automatización y ecommerce.</p>
+    <p class="lead">Hago marketing de principio a fin: leo los datos, encuentro la oportunidad, diseño la pieza y la pongo a funcionar. Vengo de agencia y de marca, y me muevo con soltura entre redes, paid media, email, automatización y ecommerce.</p>
     <div class="chips"><span class="chip on">Disponible para nuevas oportunidades</span><span class="chip">Grado en Marketing · VIU</span><span class="chip">Agencia y marca</span><span class="chip">+7 años de experiencia comercial</span></div>
   </div>
   <svg class="arcs" viewBox="0 0 720 520" aria-hidden="true">
@@ -265,24 +292,48 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
   </div>
 </section>
 
+<!-- CÓMO TRABAJO -->
+<section class="band proc" id="metodo">
+  <div class="wrap proc-grid">
+    <div class="circle reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <path class="q q1" d="M200 200V20A180 180 0 0 0 20 200Z" fill="#741747"/>
+        <path class="q q2" d="M200 200V20a180 180 0 0 1 180 180Z" fill="#B8D83D"/>
+        <path class="q q3" d="M200 200h180a180 180 0 0 1-180 180Z" fill="#F7F2E9"/>
+        <path class="q q4" d="M200 200v180A180 180 0 0 1 20 200Z" fill="none" stroke="#741747" stroke-width="3"/>
+      </svg>
+      <span class="it">un punto de vista</span>
+    </div>
+    <div class="reveal">
+      <h2>Cómo trabajo<span class="it">Cuatro piezas que encajan</span></h2>
+      <ol class="steps">
+        <li><i class="k1"></i><div><h3>Entender</h3><p>Escucho a la marca y a quien compra: ventas, comentarios, competencia. Antes de opinar, miro.</p></div></li>
+        <li><i class="k2"></i><div><h3>Planificar</h3><p>Objetivo, mensaje, canal y calendario. Decido qué hay que contar antes de abrir Figma.</p></div></li>
+        <li><i class="k3"></i><div><h3>Crear</h3><p>Diseño, copy y vídeo con criterio propio. Cada pieza, una sola idea clara.</p></div></li>
+        <li><i class="k4"></i><div><h3>Medir</h3><p>Reviso qué funcionó y por qué. Lo que aprendo se convierte en la siguiente idea.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- ESTRATEGIA -->
 <section class="band case" id="estrategia">
   <div class="wrap">
     <div class="case-head reveal">
-      <h2>Estrategia y datos<span class="it">Del dato a la decisión comercial</span></h2>
+      <h2>Estrategia y datos<span class="it">Los números también cuentan historias</span></h2>
       <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Área</dt><dd>Estrategia de producto, ecommerce y CRM</dd><dt>Herramientas</dt><dd>Shopify, Excel, Google Analytics</dd></dl>
     </div>
     <div class="story reveal">
-      <div><h3>El reto</h3><p>Acompañar el reposicionamiento de la marca, de un enfoque deportivo a otro de lifestyle, salud y ciencia, y encontrar formas de que cada cliente comprase más y más a menudo.</p></div>
-      <div><h3>El enfoque</h3><p>Analizar el comportamiento de compra para ver qué productos se repiten y cuáles se compran juntos. Con eso, proponer packs, promociones y acciones de venta cruzada y recompra, y llevarlas a email, ads y tienda.</p></div>
-      <div><h3>Mi papel</h3><p>Análisis de datos de clientes, propuestas comerciales y de packs, estrategias de cross-selling y up-selling y su traslado a campañas.</p></div>
+      <div><h3>El reto</h3><p>La marca estaba pasando de hablar de deporte a hablar de bienestar, salud y ciencia. Con ese cambio, había que conseguir que cada cliente volviera más veces y llenara un poco más la cesta.</p></div>
+      <div><h3>El enfoque</h3><p>Antes de proponer nada, mirar qué hacían ya los clientes: qué repetían y qué compraban juntos. A partir de ahí, packs, promociones y acciones de venta cruzada y recompra, llevadas a email, ads y tienda.</p></div>
+      <div><h3>Qué hice yo</h3><p>Análisis de datos de clientes, propuestas comerciales y de packs, estrategias de cross-selling y up-selling y su traslado a campañas.</p></div>
     </div>
     <div class="insights reveal">
       <article><b data-to="2.26" data-dec="2">2,26</b><h3>pedidos por cliente</h3><p>El colágeno resultó ser el producto con mayor ratio de recompra: el candidato natural para campañas de recurrencia.</p></article>
       <article><b data-to="29" data-suf=" %">29 %</b><h3>de clientes de Omega 3 también compran colágeno</h3><p>Una venta cruzada que ya ocurría sola. Propuse impulsarla entre quienes aún no habían dado el paso.</p></article>
       <article><b data-to="10" data-suf="×">10×</b><h3>más clientes creaban su propia combinación que compraban el pack</h3><p>El Pack Beauty vendía poco, pero la combinación Omega 3 + colágeno sí funcionaba. La conclusión: replantear la propuesta del pack.</p></article>
     </div>
-    <p class="hint">Así nacen piezas como el Pack Equilibrio, que verás a continuación: el dato decide qué contar y la creatividad decide cómo.</p>
+    <p class="hint">De aquí salen piezas como el Pack Equilibrio, que verás a continuación. El dato decide qué contar; la creatividad, cómo contarlo.</p>
   </div>
 </section>
 
@@ -290,13 +341,13 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
 <section class="band case" id="email">
   <div class="wrap">
     <div class="case-head reveal">
-      <h2>Email marketing<span class="it">Pack Equilibrio: tres emails, una historia que avanza</span></h2>
+      <h2>Email marketing<span class="it">Tres emails que se leen como una historia</span></h2>
       <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Secuencia de 3 emails comerciales</dd><dt>Herramientas</dt><dd>ActiveCampaign, MailerLite, Klaviyo</dd></dl>
     </div>
     <div class="story reveal">
-      <div><h3>El reto</h3><p>Lanzar un pack que combina dos suplementos, Triple Magnesio y Stay Calm, sin que pareciera una simple oferta. Había que explicar por qué juntos tienen sentido.</p></div>
+      <div><h3>El reto</h3><p>Lanzar un pack de dos suplementos, Triple Magnesio y Stay Calm, sin que sonara a “compra dos”. La clave era explicar por qué juntos tienen sentido.</p></div>
       <div><h3>El enfoque</h3><p>Una secuencia en tres actos: primero el problema que reconoces (cuerpo y mente que necesitan bajar el ritmo), después los ingredientes que lo resuelven y, por último, la urgencia del último día con regalo. Fotografía cálida, mucho aire y bloques que se leen escaneando.</p></div>
-      <div><h3>Mi papel</h3><p>Concepto de la secuencia, copy y asuntos, diseño y maquetación, segmentación del envío y análisis de métricas.</p></div>
+      <div><h3>Qué hice yo</h3><p>Concepto de la secuencia, copy y asuntos, diseño y maquetación, segmentación del envío y análisis de métricas.</p></div>
     </div>
     <div class="emails reveal">
       <article class="mail"><header><b>El problema</b><span>Email 1</span></header>
@@ -326,9 +377,9 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
       <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Stories 9:16 y vídeo</dd><dt>Canal</dt><dd>Meta Ads y apoyo en Google Ads</dd><dt>Edición</dt><dd>CapCut</dd></dl>
     </div>
     <div class="story reveal">
-      <div><h3>El reto</h3><p>Competir en un feed lleno de suplementos con anuncios que se entiendan en un segundo y empujen a la compra, también en promociones con regalo como el pastillero.</p></div>
+      <div><h3>El reto</h3><p>En un feed lleno de botes que se parecen entre sí, el anuncio tiene un segundo para hacerse entender y otro para convencer. También cuando lo que se promociona es un regalo, como el pastillero.</p></div>
       <div><h3>El enfoque</h3><p>Un recurso visual claro por anuncio: comparativa frente a otras creatinas, problemas que se convierten en solución, síntomas tachados y, para el pastillero, formatos que piden interacción: un puzle que resolver y un “rompa el cristal en caso de”.</p></div>
-      <div><h3>Mi papel</h3><p>Conceptos creativos, copies, diseño y edición en CapCut, adaptación a ubicaciones, configuración y seguimiento en Meta Ads: segmentación, audiencias similares, frecuencia y remarketing.</p></div>
+      <div><h3>Qué hice yo</h3><p>Conceptos creativos, copies, diseño y edición en CapCut, adaptación a ubicaciones, configuración y seguimiento en Meta Ads: segmentación, audiencias similares, frecuencia y remarketing.</p></div>
     </div>
 
     <div class="hl reveal">
@@ -363,9 +414,9 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
       <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Carrusel de 6 slides y 4 stories</dd><dt>Canal</dt><dd>Instagram</dd></dl>
     </div>
     <div class="story reveal">
-      <div><h3>El reto</h3><p>Hablar de proteína sin abrumar con tecnicismos y, en Black Friday, presentar varios packs a la vez sin que las stories se convirtieran en un catálogo.</p></div>
+      <div><h3>El reto</h3><p>Hablar de proteína sin perder a nadie por el camino y, en Black Friday, enseñar cuatro packs sin que las stories parecieran un catálogo.</p></div>
       <div><h3>El enfoque</h3><p>En el carrusel, una pregunta por slide y una idea clave resaltada, con texturas reales del producto como hilo visual. En las stories, una necesidad por pantalla (piel, calma, defensas, músculo) y una estructura que se repite para comparar de un vistazo.</p></div>
-      <div><h3>Mi papel</h3><p>Planificación, guion visual y diseño de las piezas. En agencia gestioné en paralelo las redes de Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa: calendarios, copys y publicaciones.</p></div>
+      <div><h3>Qué hice yo</h3><p>Planificación, guion visual y diseño de las piezas. En agencia gestioné en paralelo las redes de Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa: calendarios, copys y publicaciones.</p></div>
     </div>
 
     <div class="sub reveal"><div><h3>¿Cómo saber si una proteína es de calidad?</h3><p>Carrusel divulgativo de 6 slides.</p></div>
@@ -397,9 +448,9 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
       <dl class="meta"><dt>Proyecto</dt><dd>Marca propia: branding y dirección creativa</dd><dt>Entregable</dt><dd>Brand Book en Figma</dd><dt>Año</dt><dd>2026</dd></dl>
     </div>
     <div class="story reveal">
-      <div><h3>El reto</h3><p>Crear la marca de un estudio creativo pequeño que no pareciera otra agencia de marketing más. Tenía que transmitir sensibilidad estética y criterio sin caer en lo corporativo ni en lo recargado.</p></div>
+      <div><h3>El reto</h3><p>Dar identidad a un estudio creativo pequeño que no quería parecer otra agencia más. Tenía que verse cuidado, con criterio y con carácter, sin caer en lo corporativo ni en lo recargado.</p></div>
       <div><h3>El enfoque</h3><p>Partí del manifiesto, “Diseñar desde otro punto de vista”, y lo traduje en un sistema: un logotipo de trazos que se curvan y se cortan, un isotipo “LL”, arcos y barras para componer, manchas orgánicas como patrón y una amapola de línea como gesto delicado.</p></div>
-      <div><h3>Mi papel</h3><p>Todo el proyecto: naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, recursos gráficos, aplicaciones, catálogo de servicios y CRM en Notion.</p></div>
+      <div><h3>Qué hice yo</h3><p>Todo el proyecto: naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, recursos gráficos, aplicaciones, catálogo de servicios y CRM en Notion.</p></div>
     </div>
 
     <div class="logos reveal"><img src="img/brand-logos.jpg" width="1600" height="431" alt="Logotipo LUNÉA STUDIO en cuatro combinaciones de color: blanco sobre buganvilla, buganvilla sobre mantequilla, buganvilla sobre lima y mantequilla sobre buganvilla"></div>
@@ -432,7 +483,7 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
 <!-- EXPERIENCIA -->
 <section class="band case" id="experiencia">
   <div class="wrap">
-    <div class="case-head reveal"><h2>Experiencia<span class="it">Agencia, marca y proyecto propio</span></h2><p style="margin:0;max-width:46ch">Combino una visión analítica y orientada a resultados con sensibilidad creativa. Me interesa entender las marcas, detectar oportunidades y convertir ideas en acciones de marketing con sentido.</p></div>
+    <div class="case-head reveal"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch">Combino una visión analítica y orientada a resultados con sensibilidad creativa. Me interesa entender las marcas, detectar oportunidades y convertir ideas en acciones de marketing con sentido.</p></div>
     <ol class="tl reveal">
       <li><span>Actualidad</span><div><h3>Marketing Specialist · Grow Nutrition</h3><p class="org">Grupo Vikikos · marca de suplementación y ecommerce</p><p>Reposicionamiento de marca, estrategia de producto y packs, email marketing y automatización, paid media, contenido y vídeo, análisis de clientes, Shopify y TikTok Shop.</p></div></li>
       <li><span>2025 – 2026</span><div><h3>Marketing digital · SMH Marketing &amp; Lambda</h3><p class="org">Agencia · de prácticas a equipo</p><p>Redes de varios clientes a la vez, creatividades y copies para Meta Ads, apoyo en Google Ads, actualización de webs en WordPress, apoyo en SEO, gestión de leads y comunicación de la Semana de la Innovación de la Universidad Francisco de Vitoria.</p></div></li>
@@ -457,21 +508,22 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
 
 <!-- SOBRE MÍ -->
 <section class="band about" id="contacto">
+  <img class="poppy reveal" src="img/poppy-line.png" alt="" aria-hidden="true">
   <div class="wrap about-grid">
     <div class="reveal">
-      <h2>Hola, soy Lusi.<span class="it" style="display:block">Pensar, planificar, ejecutar y analizar.</span></h2>
-      <p>Soy profesional del marketing, con formación en Marketing y experiencia en agencia y en marca. He trabajado desde la planificación estratégica y las redes sociales hasta la publicidad digital, el email marketing, la automatización y el ecommerce.</p><p>Lo que me diferencia: miro los datos antes de proponer y sé diseñar y lanzar lo que propongo. Y me gusta el orden: gestiono proyectos y clientes con mi propio sistema en Notion.</p>
-      <p>Busco un puesto de marketing donde estrategia y creatividad vayan de la mano. En paralelo, con LUNÉA STUDIO ayudo a pequeños negocios con identidad, redes, ads y email.</p>
+      <h2>Hola, soy Lusi.<span class="it" style="display:block">Pienso como estratega, trabajo como diseñadora.</span></h2>
+      <p>Estudié Marketing, pasé siete años trabajando cara a cara con clientes y después di el salto a una agencia y a una marca. Esa mezcla me dejó una costumbre: antes de diseñar nada, pregunto qué necesita de verdad quien va a comprar.</p><p>Lo que me hace distinta es que no me quedo en la idea. Miro los datos, propongo, diseño la pieza y la lanzo yo misma. Y me gusta el orden: llevo proyectos y clientes con mi propio sistema en Notion.</p>
+      <p>Busco un equipo donde estrategia y creatividad trabajen juntas. Y, en paralelo, sigo cuidando LUNÉA STUDIO, mi estudio para pequeños negocios.</p>
       <ul class="skills"><li>Estrategia de marketing</li><li>Paid media</li><li>Email y automatización</li><li>Redes sociales</li><li>Analítica</li><li>Ecommerce</li><li>Diseño y vídeo</li><li>Project management</li></ul>
       <div class="me">
         <figure><img src="img/me-1.jpg" width="325" height="743" alt="Lusi grabando con el móvil durante un evento de marca" loading="lazy"></figure>
         <figure><img src="img/me-2.jpg" width="400" height="703" alt="Lusi grabando a una ponente con el móvil en un evento" loading="lazy"></figure>
       </div>
-      <p class="mecap">Grabando contenido en directo en un evento de Grow Nutrition: también salgo del Figma.</p>
+      <p class="mecap">Grabando contenido en un evento de Grow Nutrition. También salgo del Figma.</p>
     </div>
     <div class="contact reveal">
       <h3>Hablemos</h3>
-      <p>Para una oferta de trabajo o un proyecto con LUNÉA, escríbeme.</p>
+      <p>Si tienes una oferta, un proyecto o simplemente una idea, escríbeme. Respondo rápido.</p>
       <div class="row"><span>Email</span><b id="mail">cplm.8.com@gmail.com</b></div>
       <div class="row"><span>Teléfono</span><b><a href="tel:+34661354924" style="text-decoration:none">661 354 924</a></b></div>
       <div class="row"><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/luisa-mar%C3%ADa-c%C3%B3rdoba-pozo-687a7a196/" rel="noopener">Luisa María Córdoba Pozo</a></b></div>
