@@ -10,495 +10,422 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: segura, cálida y con criterio; frases cortas, sin jerga de agencia.
-   IDEA: la web se comporta como un brand book editorial impreso: pliegos a sangre, color plano, piezas montadas sobre papel.
-   PICTURE: la composición de arcos y barras de la papelería LUNÉA, dibujada en SVG a sangre en la portada.
-   COLOUR and TYPE: buganvilla dominante, marfil de soporte, lima como acento y mantequilla para respirar; Syne + Instrument Serif Italic + Instrument Sans.
-   LAYOUT: portada a sangre, índice de casos, tres pliegos de caso (texto estrecho + piezas grandes), sobre mí y contacto en buganvilla. */
-:root{color-scheme:light dark;
---berry:#741747;--butter:#F5E6A8;--lime:#B8D83D;--ivory:#F7F2E9;
---bg:light-dark(#F7F2E9,#1f0b16);--ink:light-dark(#2a0d1c,#F7F2E9);--soft:light-dark(#6d4a5b,#d9c3cd);
---card:light-dark(#efe6d6,#2c1220);--line:light-dark(#e0d2bd,#47243a);--head:light-dark(#741747,#F5E6A8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: cercana y segura, primera persona, frases cortas con palabras clave en negrita.
+   IDEA: un estudio de mesa: piezas reales sueltas sobre papel marfil que se ordenan al hacer scroll.
+   PICTURE: tarjetas de su trabajo flotando alrededor del nombre; abanico de slides; galería que corre en horizontal.
+   COLOUR and TYPE: marfil de base y buganvilla para el texto; mantequilla y lima solo como acento. Syne Regular con clave en Bold, Instrument Serif Italic, Instrument Sans.
+   LAYOUT: entrada con la firma dibujada, portada con tarjetas, manifiesto a máquina, método, casos, galería horizontal, sobre mí con foto en anillo, contacto. */
+:root{color-scheme:light;--berry:#741747;--butter:#F5E6A8;--lime:#B8D83D;--ivory:#F7F2E9;--paper:#FBF8F2;--ink:#3b1026;--soft:#7a5b69;--line:#e6dccb}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:Syne,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance;color:var(--berry)}
+h2 b,h1 b,h3 b{font-weight:700}
 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) max(5vw,16px)}
+.eyebrow{font-size:14px;color:var(--soft);margin:0 0 14px}
+.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:13.5px;font-weight:600}
+mark{background:linear-gradient(transparent 55%,var(--butter) 55%);color:inherit;padding:0 2px}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:50;background:var(--ivory);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.loader.out{transform:translateY(-100%)}
+.loader svg{width:min(70vw,520px);overflow:visible}
+.loader text{font:italic 210px "Instrument Serif",serif;fill:transparent;stroke:var(--berry);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.9s ease forwards,fillin .6s 1.6s forwards}
+.loader small{position:absolute;bottom:40px;font-size:14px;color:var(--soft)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill:var(--berry)}}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--berry);color:var(--ivory);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px)}
-nav b{font-family:Syne;font-weight:700;font-size:17px}
-nav div{display:flex;flex-wrap:wrap;gap:0 4px}
-nav a{text-decoration:none;font-size:15px;padding:10px 10px;border-radius:99px}
-nav a:hover,nav a:focus-visible{background:rgba(247,242,233,.14);outline:none}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(251,248,242,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;max-width:calc(100% - 24px)}
+nav .lg{font-family:Syne;font-weight:700;color:var(--berry);padding:0 12px 0 10px;text-decoration:none;white-space:nowrap}
+nav .lk{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .lk a{text-decoration:none;font-size:14.5px;padding:9px 13px;border-radius:99px;white-space:nowrap}
+nav .lk a:hover,nav .lk a:focus-visible{background:var(--butter);outline:none}
+nav .cta{background:var(--berry);color:var(--ivory)!important}
+nav .cta:hover{background:var(--ink)!important}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--lime);width:calc(var(--p,0)*100%);z-index:21}
+@media(max-width:720px){nav .lk a:not(.cta){display:none}}
 
 /* hero */
-.hero{background:var(--berry);color:var(--ivory);position:relative;overflow:hidden;padding-top:clamp(48px,8vw,120px);padding-bottom:clamp(48px,7vw,110px)}
-.hero .wrap{position:relative;z-index:1}
-.hero h1{font-size:clamp(56px,11.5vw,168px);font-weight:700;letter-spacing:-.02em;line-height:.92;max-width:9ch}
-.hero .roles{font-family:Syne;font-weight:600;font-size:clamp(15px,1.5vw,19px);margin:12px 0 0;color:var(--lime)}
-.hero .role{font-size:clamp(30px,4.2vw,56px);color:var(--butter);margin:22px 0 0;line-height:1.05;max-width:16ch}
-.hero p.lead{max-width:44ch;font-size:18px;margin:28px 0 0;color:#f1e3e9}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;max-width:540px}
-.chip{border:1px solid rgba(247,242,233,.4);border-radius:99px;padding:7px 14px;font-size:14px}
-.chip.on{background:var(--lime);border-color:var(--lime);color:#2a0d1c;font-weight:600}
-.arcs{position:absolute;right:-4vw;bottom:-2px;width:min(56vw,720px);height:auto;z-index:0}
-@media(max-width:760px){.arcs{position:relative;right:auto;width:118%;margin:36px -9% -60px auto;display:block}}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px max(5vw,16px) 90px;overflow:hidden}
+.hero h1{font-size:clamp(64px,13vw,196px);letter-spacing:-.035em;line-height:.88;font-weight:400;position:relative;z-index:2}
+.hero h1 b{font-weight:700}
+.hero .role{font-size:clamp(26px,3.6vw,48px);color:var(--ink);margin:18px 0 0;position:relative;z-index:2}
+.hero .lead{max-width:46ch;margin:22px auto 0;font-size:18px;position:relative;z-index:2;background:rgba(247,242,233,.85);border-radius:14px;padding:4px 10px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;position:relative;z-index:2}
+.chip{border:1px solid var(--berry);color:var(--berry);border-radius:99px;padding:6px 14px;font-size:14px;background:var(--ivory)}
+.chip.on{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:600}
+.float{position:absolute;z-index:1;width:var(--w);border-radius:14px;box-shadow:0 26px 50px -24px rgba(59,16,38,.45);transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r));transition:opacity 1s ease;will-change:transform}
+.js .float{opacity:0}.js .go .float{opacity:1}
+.hero>div{position:relative;z-index:2}
+.f1{--w:clamp(100px,10vw,170px);--r:-9deg;left:2.5%;top:12%}
+.f2{--w:clamp(100px,10vw,160px);--r:7deg;right:3%;top:12%}
+.f3{--w:clamp(110px,12vw,190px);--r:5deg;left:6%;bottom:6%}
+.f4{--w:clamp(100px,11vw,170px);--r:-6deg;right:6%;bottom:6%}
+.f5{--w:clamp(80px,7vw,120px);--r:12deg;left:22%;top:4%}
+.f6{--w:clamp(80px,7vw,120px);--r:-12deg;right:24%;bottom:3%}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);z-index:2}
+@media(max-width:720px){.f5,.f6{display:none}.f1{top:9%;left:-4%}.f2{top:8%;right:-4%}.f3{bottom:3%;left:-3%}.f4{bottom:4%;right:-3%}.hero .lead{font-size:16.5px}}
 
-/* index */
-.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.index a{display:block;text-decoration:none;padding:26px 24px 30px 0;border-bottom:1px solid var(--line)}
-.index a+a{padding-left:24px;border-left:1px solid var(--line)}
-.index small{display:block;color:var(--soft);font-size:14px}
-.index strong{display:block;font-family:Syne;font-weight:600;font-size:clamp(22px,2.3vw,30px);line-height:1.1;margin:6px 0 4px;color:var(--head)}
-.index a:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-@media(max-width:1100px){.index{grid-template-columns:repeat(3,minmax(0,1fr))}.index a:nth-child(4){padding-left:0;border-left:0}}
-@media(max-width:760px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a:nth-child(4){padding-left:24px;border-left:1px solid var(--line)}.index a:nth-child(odd){padding-left:0;border-left:0}}
-@media(max-width:560px){.index{grid-template-columns:1fr}.index a:nth-child(n){padding-left:0;border-left:0}}
+/* manifesto */
+.mani{background:var(--paper);border-block:1px solid var(--line)}
+.mani p.type{font-family:Syne;font-size:clamp(26px,3.6vw,50px);line-height:1.18;color:var(--berry);max-width:22ch;margin:0}
+.mani p.type b{font-weight:700}
+.type .c{opacity:.12;transition:opacity .2s}
+.type .c.on{opacity:1}
+.caret{display:inline-block;width:.06em;height:.9em;background:var(--lime);vertical-align:-.08em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mani .sig{display:flex;align-items:center;gap:14px;margin-top:34px;color:var(--soft)}
+.mani .sig img{width:52px;height:52px;border-radius:50%;object-fit:cover}
 
-/* case */
-.case{border-top:1px solid var(--line)}
-.case-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
-.case h2{font-size:clamp(36px,5vw,64px);color:var(--head)}
-.case h2 .it{display:block;font-size:.72em;color:var(--ink);margin-top:8px}
+/* método */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:44px}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px 30px;min-height:300px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.step:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 50px -30px rgba(59,16,38,.35)}
+.step .qq{width:64px;height:64px;margin-bottom:auto}
+.step h3{font-size:30px;margin:28px 0 8px}
+.step p{margin:0;color:var(--soft)}
+.q1{background:var(--berry);border-radius:64px 0 0 0}.q2{background:var(--lime);border-radius:0 64px 0 0}.q3{background:var(--butter);border-radius:0 0 64px 0}.q4{border:2.5px solid var(--berry);border-radius:0 0 0 64px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step{min-height:0}}
+
+/* case heads */
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.head h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.02em}
+.head h2 .it{display:block;font-size:.6em;color:var(--ink);margin-top:10px;letter-spacing:0}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
-.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:500}
-.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-bottom:clamp(36px,5vw,64px)}
-.story h3{font-size:20px;margin-bottom:8px;color:var(--head)}
-.story p{margin:0;color:var(--ink)}
-@media(max-width:860px){.case-head,.story{grid-template-columns:1fr}}
+.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:600}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-bottom:clamp(40px,5vw,64px)}
+.story h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.story p{margin:0}
+@media(max-width:860px){.head,.story{grid-template-columns:1fr}}
+.case+.case{border-top:1px solid var(--line)}
 
-/* lunéa */
-.logos{border-radius:18px;overflow:hidden}
-.manifest{background:var(--butter);color:#2a0d1c;border-radius:18px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin:clamp(16px,2vw,24px) 0}
-.manifest blockquote{margin:0;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(38px,5.4vw,76px);line-height:1;color:var(--berry)}
-.manifest p{margin:0 0 12px;max-width:46ch}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.bento figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
-.bento img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3}
-.bento .wide{grid-column:span 2}
-.bento .wide img{aspect-ratio:auto}
-.sys{grid-column:span 2;border-radius:14px;padding:clamp(20px,3vw,36px);background:var(--berry);color:var(--ivory);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
-.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.sw span{aspect-ratio:1;border-radius:50%;display:block;border:1px solid rgba(247,242,233,.35)}
-.sw em{font-style:normal;font-size:13px;display:block;margin-top:6px;opacity:.85}
-.type{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
-.type b{font-family:Syne;font-weight:600;font-size:clamp(48px,6vw,84px);line-height:1}
-.type i{font-family:"Instrument Serif";font-size:clamp(52px,6.4vw,90px);line-height:1}
-.type small{display:block;font-size:13px;opacity:.85}
-figcaption{font-size:13.5px;color:var(--soft);padding:10px 2px 0;background:var(--bg)}
-@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.manifest{grid-template-columns:1fr}}
+/* scallops */
+.scal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.sc{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:16%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.sc:hover{transform:rotate(18deg)}
+.sc>div{transition:transform 1s cubic-bezier(.2,.8,.2,1)}.sc:hover>div{transform:rotate(-18deg)}
+.sc b.n{font-family:Syne;font-weight:700;font-size:clamp(44px,5.4vw,78px);line-height:1;display:block;letter-spacing:-.03em}
+.sc span{display:block;font-size:clamp(13px,1.15vw,16px);line-height:1.35;margin-top:8px}
+.s1{background:var(--berry);color:var(--ivory)}.s2{background:var(--lime)}.s3{background:var(--butter)}
+.scnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:18px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.scal,.scnote{grid-template-columns:1fr}.sc{max-width:320px;margin:0 auto}.scnote{display:none}.sc span{font-size:15px}}
 
-/* email */
+/* emails */
 .emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
-.mail{background:var(--card);border-radius:16px;padding:14px 14px 18px}
-.mail header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 4px 12px}
-.mail header b{font-family:Syne;font-weight:600;font-size:18px;color:var(--head)}
+.mail{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 18px}
+.mail header{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 12px}
+.mail header b{font-family:Syne;font-weight:700;color:var(--berry)}
 .mail header span{font-size:13px;color:var(--soft)}
-.screen{height:clamp(440px,62vh,640px);overflow-y:auto;border-radius:10px;background:#fff;scrollbar-width:thin;outline-offset:3px}
-.screen:focus-visible{outline:2px solid var(--lime)}
+.screen{height:clamp(440px,62vh,620px);overflow-y:auto;border-radius:10px;background:#fff;scrollbar-width:thin}
+.screen:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .mail p{font-size:14.5px;margin:12px 4px 0;color:var(--soft)}
-.hint{font-size:14px;color:var(--soft);margin:14px 0 0}
+.flows{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.flows span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;font-size:15px}
+.flows span b{color:var(--berry)}
 @media(max-width:860px){.emails{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.mail{flex:0 0 82%;scroll-snap-align:start}}
 
-/* social */
-.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}
-.sub h3{font-size:clamp(24px,2.6vw,32px)}
-.sub p{margin:6px 0 0;color:var(--soft);max-width:56ch}
-.ctrl{display:flex;gap:8px}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--head);background:transparent;color:var(--head);font-size:20px;cursor:pointer}
-.ctrl button:hover,.ctrl button:focus-visible{background:var(--head);color:var(--bg);outline:none}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.rail figure{flex:0 0 clamp(240px,27vw,330px);margin:0;scroll-snap-align:start}
-.rail img{border-radius:12px;aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--card)}
-.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:clamp(44px,5vw,72px)}
-.stories img{border-radius:18px;aspect-ratio:9/16;object-fit:cover;width:100%;box-shadow:0 18px 40px -24px rgba(42,13,28,.5)}
+/* horizontal gallery */
+.hs{position:relative;height:var(--h,320vh)}
+.hs .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:80px 0 40px}
+.hs .intro{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hs .intro h3{font-size:clamp(28px,3.4vw,46px)}
+.hs .intro p{margin:6px 0 0;color:var(--soft);max-width:52ch}
+.track{display:flex;gap:22px;padding:0 max(5vw,16px);width:max-content;will-change:transform}
+.card{flex:none;width:clamp(200px,19vw,270px);margin:0}
+.card img,.card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--paper);box-shadow:0 24px 44px -26px rgba(59,16,38,.5)}
+.card figcaption{font-size:13.5px;color:var(--soft);margin-top:10px}
+.card.big{width:clamp(320px,34vw,480px)}
+.card.big .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card.note{width:clamp(260px,26vw,360px);align-self:center;background:var(--butter);border-radius:20px;padding:28px}
+.card.note h4{font-family:Syne;font-weight:700;color:var(--berry);font-size:24px;margin:0 0 10px;line-height:1.1}
+.card.note p{margin:0 0 8px;font-size:15px}
+.hs .bar{margin:0 max(5vw,16px);height:2px;background:var(--line);position:relative}
+.hs .bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--hp,0)*100%);background:var(--berry)}
+@media(max-width:760px){.hs{height:auto}.hs .pin{position:static;height:auto;padding:0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;transform:none!important}.card{scroll-snap-align:start;width:62vw}.card.big{width:86vw}.card.note{width:76vw}.hs .bar{display:none}}
+
+/* fan */
+.fan{position:relative;height:clamp(340px,38vw,520px);margin-top:10px}
+.fan img{position:absolute;left:50%;top:50%;width:clamp(170px,18vw,250px);aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 24px 44px -24px rgba(59,16,38,.5);transform:translate(-50%,-50%) translateX(calc(var(--k)*18px)) rotate(calc(var(--k)*4deg));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.fan.in img{transform:translate(-50%,-50%) translateX(calc(var(--k)*min(15vw,205px))) translateY(calc(var(--k)*var(--k)*6px)) rotate(calc(var(--k)*5deg))}
+.fan.in img:hover{transform:translate(-50%,-50%) translateX(calc(var(--k)*min(15vw,205px))) translateY(-24px) rotate(0deg) scale(1.06);z-index:5}
+.fanlabel{text-align:center;color:var(--soft);font-size:14.5px}
+@media(max-width:760px){.fan{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fan img,.fan.in img,.fan.in img:hover{position:static;transform:none;width:100%}}
+.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:clamp(48px,6vw,80px)}
+.stories img{border-radius:18px;aspect-ratio:9/16;object-fit:cover;width:100%;box-shadow:0 18px 40px -24px rgba(59,16,38,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stories img:nth-child(odd){transform:rotate(-2deg)}.stories img:nth-child(even){transform:rotate(2deg) translateY(18px)}
+.stories img:hover{transform:rotate(0) translateY(-8px) scale(1.03)}
 @media(max-width:700px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ads */
-.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);background:var(--butter);color:#2a0d1c;border-radius:18px;padding:clamp(20px,3.4vw,44px);align-items:center}
-.hl .txt h3{font-size:clamp(26px,3vw,38px);color:var(--berry);margin-bottom:10px}
-.hl .txt p{margin:0 0 10px}
-.hl figure{margin:0}
-.hl img{border-radius:16px;aspect-ratio:9/16;object-fit:cover;width:100%;box-shadow:0 20px 44px -24px rgba(42,13,28,.55)}
-.hl figcaption,.perf figcaption{background:none;color:inherit;opacity:.8}
-.perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px);margin-top:clamp(28px,4vw,48px);align-items:start}
-.perf figure{margin:0}
-.perf img,.perf video{border-radius:14px;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--card);display:block}
-.perf .feed img{aspect-ratio:4/5}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
-.tools li{background:var(--lime);color:#2a0d1c;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
-.vids figure{margin:0}.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#2a0d1c;display:block}
-.vids figcaption{background:none}
-@media(max-width:860px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.hl .txt{grid-column:1/-1}.perf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* lunéa */
+.logos{border-radius:20px;overflow:hidden}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+.bento figure{margin:0;border-radius:16px;overflow:hidden;background:var(--paper)}
+.bento img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bento figure:hover img{transform:scale(1.04)}
+.bento .man{grid-column:span 2;background:var(--butter);border-radius:16px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.bento .man p.q{font-family:"Instrument Serif";font-style:italic;font-size:clamp(34px,4.4vw,64px);line-height:1;color:var(--berry);margin:0}
+.bento .wide{grid-column:span 2}.bento .wide img{aspect-ratio:4/3;object-position:center 40%}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* strategy & experience */
-.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.insights article{background:var(--berry);color:var(--ivory);border-radius:18px;padding:clamp(22px,3vw,36px)}
-.insights article:nth-child(2){background:var(--lime);color:#2a0d1c}
-.insights article:nth-child(3){background:var(--butter);color:#2a0d1c}
-.insights b{font-family:Syne;font-weight:700;font-size:clamp(56px,7vw,96px);line-height:1;display:block;letter-spacing:-.02em}
-.insights h3{font-size:19px;margin:10px 0 12px;color:inherit}
-.insights p{margin:0;font-size:15.5px}
-.flows{margin-top:clamp(40px,5vw,64px)}
-.flows h3{font-size:clamp(22px,2.4vw,30px);color:var(--head);margin-bottom:16px}
-.flows ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.flows li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--soft)}
-.flows li b{display:block;font-family:Syne;font-weight:600;color:var(--ink);font-size:17px;margin-bottom:4px}
+/* values */
+.vals{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.vals li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(10px,1.6vw,20px) 0;border-bottom:1px solid var(--line);cursor:default}
+.vals b{font-family:Syne;font-weight:700;font-size:clamp(40px,7.5vw,118px);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--berry);transition:color .5s}
+.vals li:hover b,.vals li.lit b{color:var(--berry)}
+.vals span{color:var(--soft);max-width:30ch;text-align:right;font-size:15.5px}
+@media(max-width:620px){.vals li{flex-direction:column;align-items:flex-start;gap:4px}.vals span{text-align:left}}
+
+/* experiencia */
 .tl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-.tl li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3.2fr);gap:12px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
-.tl span{font-family:Syne;font-weight:600;color:var(--head)}
-.tl h3{font-size:clamp(19px,1.8vw,23px)}
-.tl p{margin:6px 0 0;max-width:72ch}.tl .org{color:var(--soft);font-size:15px;margin-top:4px}
-.toolh{font-size:clamp(24px,2.6vw,32px);color:var(--head);margin:clamp(40px,5vw,64px) 0 16px}
-.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:0}
+.tl li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3.2fr);gap:10px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl span{font-family:Syne;font-weight:700;color:var(--berry)}
+.tl h3{font-size:clamp(19px,1.8vw,23px);color:var(--ink)}
+.tl p{margin:6px 0 0;max-width:72ch;color:var(--soft)}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:24px 0 0}
 .tg div{padding:14px 0;border-top:1px solid var(--line)}
 .tg dt{font-size:14px;color:var(--soft)}.tg dd{margin:2px 0 0;font-weight:600}
-@media(max-width:860px){.insights,.flows ul,.tg{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:4px}}
-@media(min-width:561px) and (max-width:860px){.flows ul,.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* proceso */
-.proc{background:var(--butter);color:#2a0d1c}
-.proc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}
-.proc h2{font-size:clamp(36px,5vw,64px);color:var(--berry)}
-.proc h2 .it{display:block;font-size:.72em;color:#2a0d1c;margin-top:8px}
-.circle{position:relative;max-width:460px;width:100%;margin:0 auto}
-.circle svg{width:100%;height:auto;overflow:visible;display:block}
-.circle span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--butter);padding:6px 14px;border-radius:99px;font-size:clamp(18px,2vw,24px);color:var(--berry);white-space:nowrap}
-.q{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.js .circle:not(.in) .q1{transform:translate(-46px,-46px) rotate(-8deg)}
-.js .circle:not(.in) .q2{transform:translate(46px,-46px) rotate(8deg)}
-.js .circle:not(.in) .q3{transform:translate(46px,46px) rotate(-8deg)}
-.js .circle:not(.in) .q4{transform:translate(-46px,46px) rotate(8deg)}
-.q{transform-box:view-box;transform-origin:200px 200px}
-.q2{transition-delay:.12s}.q3{transition-delay:.24s}.q4{transition-delay:.36s}
-.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
-.steps li{display:flex;gap:16px;align-items:flex-start}
-.steps i{flex:none;width:40px;height:40px;margin-top:2px}
-.k1{background:#741747;border-radius:40px 0 0 0}.k2{background:#B8D83D;border-radius:0 40px 0 0}.k3{background:#F7F2E9;border-radius:0 0 40px 0}.k4{border:2.5px solid #741747;border-radius:0 0 0 40px}
-.steps h3{font-size:22px;color:var(--berry);margin-bottom:4px}
-.steps p{margin:0;font-size:16px}
-.poppy{position:absolute;right:max(3vw,16px);bottom:0;height:min(62%,560px);width:auto;pointer-events:none;opacity:.95!important;transform:none!important;clip-path:inset(100% 0 0 0);transition:clip-path 2.8s cubic-bezier(.6,0,.2,1)!important}
-.poppy.in{clip-path:inset(0)}
-.about .wrap{position:relative;z-index:1}
-@media(max-width:860px){.proc-grid{grid-template-columns:1fr}.circle{max-width:300px}.steps{grid-template-columns:1fr}.poppy{height:260px;opacity:.35!important}}
-@media(prefers-reduced-motion:reduce){.q{transform:none!important;transition:none}.poppy{clip-path:none;transition:none!important}}
+@media(max-width:860px){.tl li{grid-template-columns:1fr;gap:4px}.tg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tg{grid-template-columns:1fr}}
 
 /* about */
-.about{background:var(--berry);color:var(--ivory);position:relative;overflow:hidden}
-.about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
-.about h2{font-size:clamp(40px,6vw,80px);color:var(--ivory)}
-.about h2 .it{color:var(--butter)}
-.about p{max-width:52ch;color:#f1e3e9}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.skills li{border:1px solid rgba(247,242,233,.4);border-radius:99px;padding:6px 14px;font-size:14px}
-.me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px;max-width:520px}
-.me figure{margin:0}.me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-.me img{object-position:50% 8%}.me figure:nth-child(2) img{object-position:60% 0}
-.mecap{font-size:14px;margin-top:10px;opacity:.85}
-.contact{background:var(--ivory);color:#2a0d1c;border-radius:18px;padding:clamp(24px,3.4vw,40px);align-self:start}
-.contact h3{font-size:26px;color:var(--berry);margin-bottom:6px}
-.contact p{color:#5b3a4a;margin:0 0 18px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #e3d6c3;flex-wrap:wrap}
-.row span{color:#7a5b69;font-size:14px}.row b{font-weight:600;overflow-wrap:anywhere}
-.fill{background:var(--lime);padding:0 6px;border-radius:4px}
-.copy{margin-top:16px;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--berry);color:var(--ivory);font:600 15px "Instrument Sans";cursor:pointer}
-.copy:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-footer{background:var(--berry);color:rgba(247,242,233,.7);font-size:13.5px;padding:0 max(5vw,16px) 32px}
-footer .wrap{border-top:1px solid rgba(247,242,233,.2);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}
+.ring{position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto}
+.ring img{position:absolute;inset:17%;width:66%;height:66%;object-fit:cover;border-radius:50%;background:#f0dde8}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.ring text{font:600 15.5px Syne;fill:var(--berry);letter-spacing:.5px}
+.ring .dot{position:absolute;right:8%;top:10%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{font-size:clamp(40px,5.6vw,76px)}
+.about h2 .it{display:block;color:var(--ink);font-size:.62em;margin-top:10px}
+.about p{max-width:52ch}
+.me{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:460px}
+.me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;object-position:50% 8%}
+.me figure{margin:0}.me figure:nth-child(2) img{object-position:60% 0}
+.cap{font-size:13.5px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.ring{max-width:300px}}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
+/* contacto */
+.contact{background:var(--berry);color:var(--ivory);position:relative;overflow:hidden}
+.contact h2{color:var(--ivory);font-size:clamp(64px,14vw,210px);letter-spacing:-.04em;line-height:.9}
+.contact h2 b{font-weight:700}
+.contact .it.sub{font-size:clamp(24px,3vw,40px);color:var(--butter);margin:18px 0 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,60px);position:relative;z-index:1}
+.rows .row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(247,242,233,.25);flex-wrap:wrap}
+.rows .row span{opacity:.7;font-size:14.5px}.rows .row b{overflow-wrap:anywhere}
+.rows a{color:var(--ivory)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 22px;border-radius:99px;border:0;font:600 15px "Instrument Sans";cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.l{background:var(--lime);color:var(--ink)}.btn.o{background:transparent;color:var(--ivory);border:1.5px solid var(--ivory)}
+.btn:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.contact .poppy{position:absolute;right:3vw;bottom:0;height:min(80%,620px);opacity:.9;pointer-events:none}
+footer{background:var(--berry);color:rgba(247,242,233,.7);font-size:13.5px;padding:0 max(5vw,16px) 28px}
+footer .wrap{border-top:1px solid rgba(247,242,233,.2);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.contact .poppy{height:260px;opacity:.25}}
 
-/* motion */
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.split .ch{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms + 150ms)}
-.go .split .ch{transform:none}
-.js .hero .role,.js .hero .roles,.js .hero .lead,.js .hero .chips{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
-.go .role{transition-delay:.75s}.go .roles{transition-delay:.9s}.go .lead{transition-delay:1.05s}.go .chips{transition-delay:1.2s}
-.js .go .role,.js .go .roles,.js .go .lead,.js .go .chips{opacity:1;transform:none}
-.roles span{display:inline-block;padding:2px 8px;border-radius:6px;margin-right:4px;transition:background .5s,color .5s}
-.roles span.on{background:var(--lime);color:#2a0d1c}
-.arcs>*{transform-box:fill-box}.js .arcs>*{transform:scale(0);transition:transform 1.1s cubic-bezier(.2,.9,.25,1.15)}
-.arcs>*:nth-child(1){transform-origin:100% 100%;transition-delay:.2s}.arcs>*:nth-child(2){transform-origin:100% 100%;transition-delay:.35s}
-.arcs>*:nth-child(3){transform-origin:50% 100%;transition-delay:.55s}.arcs>*:nth-child(4){transform-origin:50% 0;transition-delay:.7s}
-.arcs>*:nth-child(5){transform-origin:0 100%;transition-delay:.85s}.arcs>*:nth-child(6){transform-origin:50% 50%;transition-delay:1s}
-.js .go .arcs>*{transform:none}
-.arcs>rect:nth-of-type(2){transform-origin:50% 50%;transform:rotate(-24deg)}.js .arcs>rect:nth-of-type(2){transform:rotate(-24deg) scale(0)}.js .go .arcs>rect:nth-of-type(2){transform:rotate(-24deg)}
-.ticker{background:var(--lime);color:#2a0d1c;overflow:hidden;padding:14px 0}
-.tk{display:flex;width:max-content;align-items:center;gap:22px;animation:tk 38s linear infinite}
-.tk span{font-family:Syne;font-weight:700;font-size:clamp(20px,2.4vw,30px);white-space:nowrap}
-.tk svg{width:22px;height:22px;fill:var(--berry);flex:none}
-.ticker:hover .tk{animation-play-state:paused}
-@keyframes tk{to{transform:translateX(-50%)}}
-nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:var(--lime)}
-.index a{background:linear-gradient(var(--butter),var(--butter)) no-repeat 0 100%/100% 0;transition:background-size .45s cubic-bezier(.7,0,.2,1),color .3s}
-.index a:hover,.index a:focus-visible{background-size:100% 100%;color:#2a0d1c;outline:none}
-.index a:hover small,.index a:focus-visible small{color:#5b3a4a}.index a:hover strong,.index a:focus-visible strong{color:var(--berry)}
-.case-head h2{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.case-head.in h2{clip-path:inset(-10% -5% -25% -5%);transform:none}
-.kid{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) calc(var(--i)*110ms)}
-.in .kid,.in.kid{clip-path:inset(0 0 -40px 0)}
-.bento figure img,.perf img,.stories img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.bento figure:hover img,.perf figure:hover img,.stories img:hover{transform:scale(1.035)}
-.insights article{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.insights article:hover{transform:translateY(-6px) rotate(-.6deg)}
-@media(prefers-reduced-motion:reduce){.split .ch,.hero .role,.hero .roles,.hero .lead,.hero .chips,.case-head h2{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}.arcs>*,.kid{clip-path:none!important;transition:none!important}.arcs>*{transform:none}.arcs>rect:nth-of-type(2){transform:rotate(-24deg)}.tk{animation:none}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .head h2{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.js .head.in h2{clip-path:inset(-10% -5% -25% -5%)}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .head h2,.js .float{opacity:1;transform:none;clip-path:none;transition:none}.ring svg,.caret{animation:none}.type .c{opacity:1}.fan img{transition:none}.loader{display:none}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 
 <nav aria-label="Secciones">
-  <b>Lusi Córdoba</b>
-  <div><a href="#metodo">Método</a><a href="#estrategia">Estrategia</a><a href="#email">Email</a><a href="#ads">Ads</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></div>
+  <a class="lg" href="#top">Lusi Córdoba</a>
+  <div class="lk"><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#ads">Ads y vídeo</a><a href="#lunea">Branding</a><a href="#sobre-mi">Sobre mí</a><a class="cta" href="#contacto">Hablemos</a></div>
 </nav>
 
-<header class="hero band">
-  <div class="wrap">
-    <h1 class="split" aria-label="Lusi Córdoba"><span class="w">Lusi</span> <span class="w">Córdoba</span></h1>
+<header class="hero" id="top">
+  <img class="float f1" data-s="0.35" src="img/story-b.jpg" alt="">
+  <img class="float f2" data-s="0.5" src="img/car-1.jpg" alt="">
+  <img class="float f3" data-s="0.25" src="img/brand-cards.jpg" alt="">
+  <img class="float f4" data-s="0.45" src="img/paid-creatina-b.jpg" alt="">
+  <img class="float f5" data-s="0.6" src="img/brand-pattern.jpg" alt="">
+  <img class="float f6" data-s="0.3" src="img/sto-2.jpg" alt="">
+  <div>
+    <h1>Lusi <b>Córdoba</b></h1>
     <p class="role it">Marketing Specialist</p>
-    <p class="roles" id="roles"><span class="on">Estrategia</span><span>Campañas</span><span>Diseño</span><span>Analítica</span></p>
-    <p class="lead">Hago marketing de principio a fin: leo los datos, encuentro la oportunidad, diseño la pieza y la pongo a funcionar. Vengo de agencia y de marca, y me muevo con soltura entre redes, paid media, email, automatización y ecommerce.</p>
-    <div class="chips"><span class="chip on">Disponible para nuevas oportunidades</span><span class="chip">Grado en Marketing · VIU</span><span class="chip">Agencia y marca</span><span class="chip">+7 años de experiencia comercial</span></div>
+    <p class="lead">Hago marketing de principio a fin: leo los <b>datos</b>, encuentro la <b>oportunidad</b>, diseño la <b>pieza</b> y la pongo a funcionar.</p>
+    <div class="chips"><span class="chip on">Disponible para nuevas oportunidades</span><span class="chip">Madrid · remoto o híbrido</span></div>
   </div>
-  <svg class="arcs" viewBox="0 0 720 520" aria-hidden="true">
-    <path d="M720 520V150A370 370 0 0 0 350 520Z" fill="#F7F2E9"/>
-    <path d="M720 520V250a270 270 0 0 0-270 270Z" fill="#741747"/>
-    <rect x="232" y="292" width="58" height="228" fill="#B8D83D"/>
-    <rect x="94" y="120" width="44" height="210" rx="2" fill="#F5E6A8" transform="rotate(-24 116 225)"/>
-    <path d="M60 520a150 150 0 0 1 150-150" fill="none" stroke="#F5E6A8" stroke-width="34"/>
-    <circle cx="610" cy="96" r="38" fill="#B8D83D"/>
-  </svg>
+  <span class="scroll-cue">Desliza ↓</span>
 </header>
-<div class="ticker" aria-hidden="true"><div class="tk"><span>Estrategia</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Campañas</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Diseño</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Analítica</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Email</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Paid media</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Vídeo</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Branding</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Estrategia</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Campañas</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Diseño</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Analítica</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Email</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Paid media</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Vídeo</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg><span>Branding</span><svg viewBox="0 0 40 40"><path d="M40 40V4A36 36 0 0 0 4 40Z"/></svg></div></div>
 
-<section class="band" aria-label="Índice de proyectos">
-  <div class="wrap index">
-    <a href="#estrategia"><small>Estrategia y datos</small><strong>Venta cruzada</strong><small>Recompra, packs y oportunidades comerciales en Grow</small></a>
-    <a href="#email"><small>Email marketing</small><strong>Campañas y flujos</strong><small>Secuencia Pack Equilibrio y automatizaciones</small></a>
-    <a href="#ads"><small>Paid media</small><strong>Meta Ads y vídeo</strong><small>Creatividades, stories y vídeos en CapCut</small></a>
-    <a href="#redes"><small>Redes sociales</small><strong>Contenido</strong><small>Carrusel, stories y gestión de cuentas</small></a>
-    <a href="#lunea"><small>Branding</small><strong>LUNÉA STUDIO</strong><small>Identidad de marca desde cero</small></a>
+<section class="band mani" aria-label="Manifiesto">
+  <div class="wrap">
+    <p class="eyebrow">Mi forma de verlo</p>
+    <p class="type" id="type">Toda campaña empieza con una <b>pregunta</b>: ¿qué necesita de verdad quien va a comprar? Yo la respondo con <b>datos</b>, la cuento con <b>diseño</b> y no paro hasta verla <b>funcionando</b>.</p>
+    <div class="sig"><img src="img/lusi.jpg" alt=""><span>Lusi · estrategia, campañas, diseño y analítica</span></div>
   </div>
 </section>
 
-<!-- CÓMO TRABAJO -->
-<section class="band proc" id="metodo">
-  <div class="wrap proc-grid">
-    <div class="circle reveal" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <path class="q q1" d="M200 200V20A180 180 0 0 0 20 200Z" fill="#741747"/>
-        <path class="q q2" d="M200 200V20a180 180 0 0 1 180 180Z" fill="#B8D83D"/>
-        <path class="q q3" d="M200 200h180a180 180 0 0 1-180 180Z" fill="#F7F2E9"/>
-        <path class="q q4" d="M200 200v180A180 180 0 0 1 20 200Z" fill="none" stroke="#741747" stroke-width="3"/>
-      </svg>
-      <span class="it">un punto de vista</span>
-    </div>
-    <div class="reveal">
-      <h2>Cómo trabajo<span class="it">Cuatro piezas que encajan</span></h2>
-      <ol class="steps">
-        <li><i class="k1"></i><div><h3>Entender</h3><p>Escucho a la marca y a quien compra: ventas, comentarios, competencia. Antes de opinar, miro.</p></div></li>
-        <li><i class="k2"></i><div><h3>Planificar</h3><p>Objetivo, mensaje, canal y calendario. Decido qué hay que contar antes de abrir Figma.</p></div></li>
-        <li><i class="k3"></i><div><h3>Crear</h3><p>Diseño, copy y vídeo con criterio propio. Cada pieza, una sola idea clara.</p></div></li>
-        <li><i class="k4"></i><div><h3>Medir</h3><p>Reviso qué funcionó y por qué. Lo que aprendo se convierte en la siguiente idea.</p></div></li>
-      </ol>
+<section class="band" id="metodo">
+  <div class="wrap">
+    <div class="head rv"><h2>Cómo <b>trabajo</b><span class="it">Cuatro piezas que encajan</span></h2><p style="margin:0;max-width:44ch;color:var(--soft)">Cada cuarto es un paso. Juntos forman el círculo de LUNÉA: un punto de vista completo, no solo una pieza bonita.</p></div>
+    <div class="steps">
+      <article class="step rv"><i class="qq q1"></i><h3><b>Entender</b></h3><p>Escucho a la marca y a quien compra: ventas, comentarios, competencia. Antes de opinar, miro.</p></article>
+      <article class="step rv"><i class="qq q2"></i><h3><b>Planificar</b></h3><p>Objetivo, mensaje, canal y calendario. Decido qué contar antes de abrir Figma.</p></article>
+      <article class="step rv"><i class="qq q3"></i><h3><b>Crear</b></h3><p>Diseño, copy y vídeo con criterio propio. Cada pieza, una sola idea clara.</p></article>
+      <article class="step rv"><i class="qq q4"></i><h3><b>Medir</b></h3><p>Reviso qué funcionó y por qué. Lo que aprendo es la siguiente idea.</p></article>
     </div>
   </div>
 </section>
 
 <!-- ESTRATEGIA -->
-<section class="band case" id="estrategia">
+<section class="band case" id="casos" style="background:var(--paper)">
   <div class="wrap">
-    <div class="case-head reveal">
-      <h2>Estrategia y datos<span class="it">Los números también cuentan historias</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Área</dt><dd>Estrategia de producto, ecommerce y CRM</dd><dt>Herramientas</dt><dd>Shopify, Excel, Google Analytics</dd></dl>
+    <div class="head rv"><h2>Estrategia y <b>datos</b><span class="it">Los números también cuentan historias</span></h2>
+      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Área</dt><dd>Producto, ecommerce y CRM</dd><dt>Herramientas</dt><dd>Shopify, Excel, Google Analytics</dd></dl></div>
+    <div class="story rv">
+      <div><h3>El reto</h3><p>La marca pasaba de hablar de deporte a hablar de <b>bienestar, salud y ciencia</b>. Había que conseguir que cada cliente volviera más veces y llenara un poco más la cesta.</p></div>
+      <div><h3>El enfoque</h3><p>Antes de proponer nada, mirar qué hacían ya los clientes: qué repetían y qué compraban juntos. De ahí, <b>packs, promociones y venta cruzada</b> llevados a email, ads y tienda.</p></div>
+      <div><h3>Qué hice yo</h3><p>Análisis de clientes, propuestas comerciales y de packs, estrategias de cross-selling y up-selling y su traslado a campañas.</p></div>
     </div>
-    <div class="story reveal">
-      <div><h3>El reto</h3><p>La marca estaba pasando de hablar de deporte a hablar de bienestar, salud y ciencia. Con ese cambio, había que conseguir que cada cliente volviera más veces y llenara un poco más la cesta.</p></div>
-      <div><h3>El enfoque</h3><p>Antes de proponer nada, mirar qué hacían ya los clientes: qué repetían y qué compraban juntos. A partir de ahí, packs, promociones y acciones de venta cruzada y recompra, llevadas a email, ads y tienda.</p></div>
-      <div><h3>Qué hice yo</h3><p>Análisis de datos de clientes, propuestas comerciales y de packs, estrategias de cross-selling y up-selling y su traslado a campañas.</p></div>
+    <div class="scal">
+      <div class="sc s1 rv"><div><b class="n" data-to="2.26" data-dec="2">2,26</b><span>pedidos por cliente en colágeno</span></div></div>
+      <div class="sc s2 rv"><div><b class="n" data-to="29" data-suf=" %">29 %</b><span>de clientes de Omega 3 también compran colágeno</span></div></div>
+      <div class="sc s3 rv"><div><b class="n" data-to="10" data-suf="×">10×</b><span>más clientes creaban su combinación que compraban el pack</span></div></div>
     </div>
-    <div class="insights reveal">
-      <article><b data-to="2.26" data-dec="2">2,26</b><h3>pedidos por cliente</h3><p>El colágeno resultó ser el producto con mayor ratio de recompra: el candidato natural para campañas de recurrencia.</p></article>
-      <article><b data-to="29" data-suf=" %">29 %</b><h3>de clientes de Omega 3 también compran colágeno</h3><p>Una venta cruzada que ya ocurría sola. Propuse impulsarla entre quienes aún no habían dado el paso.</p></article>
-      <article><b data-to="10" data-suf="×">10×</b><h3>más clientes creaban su propia combinación que compraban el pack</h3><p>El Pack Beauty vendía poco, pero la combinación Omega 3 + colágeno sí funcionaba. La conclusión: replantear la propuesta del pack.</p></article>
-    </div>
-    <p class="hint">De aquí salen piezas como el Pack Equilibrio, que verás a continuación. El dato decide qué contar; la creatividad, cómo contarlo.</p>
+    <div class="scnote"><p>El producto con más recompra: candidato natural a campañas de recurrencia.</p><p>Una venta cruzada que ya ocurría sola. Propuse impulsarla.</p><p>El Pack Beauty vendía poco: había que replantearlo.</p></div>
   </div>
 </section>
 
 <!-- EMAIL -->
 <section class="band case" id="email">
   <div class="wrap">
-    <div class="case-head reveal">
-      <h2>Email marketing<span class="it">Tres emails que se leen como una historia</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Secuencia de 3 emails comerciales</dd><dt>Herramientas</dt><dd>ActiveCampaign, MailerLite, Klaviyo</dd></dl>
-    </div>
-    <div class="story reveal">
-      <div><h3>El reto</h3><p>Lanzar un pack de dos suplementos, Triple Magnesio y Stay Calm, sin que sonara a “compra dos”. La clave era explicar por qué juntos tienen sentido.</p></div>
-      <div><h3>El enfoque</h3><p>Una secuencia en tres actos: primero el problema que reconoces (cuerpo y mente que necesitan bajar el ritmo), después los ingredientes que lo resuelven y, por último, la urgencia del último día con regalo. Fotografía cálida, mucho aire y bloques que se leen escaneando.</p></div>
+    <div class="head rv"><h2>Email <b>marketing</b><span class="it">Tres emails que se leen como una historia</span></h2>
+      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Campaña</dt><dd>Pack Equilibrio · 3 envíos</dd><dt>Herramientas</dt><dd>ActiveCampaign, MailerLite, Klaviyo</dd></dl></div>
+    <div class="story rv">
+      <div><h3>El reto</h3><p>Lanzar un pack de dos suplementos, Triple Magnesio y Stay Calm, sin que sonara a “compra dos”. La clave: <b>explicar por qué juntos tienen sentido</b>.</p></div>
+      <div><h3>El enfoque</h3><p>Tres actos: <b>el problema</b> que reconoces, <b>los ingredientes</b> que lo resuelven y <b>la urgencia</b> del último día con regalo. Fotografía cálida y bloques que se leen escaneando.</p></div>
       <div><h3>Qué hice yo</h3><p>Concepto de la secuencia, copy y asuntos, diseño y maquetación, segmentación del envío y análisis de métricas.</p></div>
     </div>
-    <div class="emails reveal">
-      <article class="mail"><header><b>El problema</b><span>Email 1</span></header>
-        <div class="screen" tabindex="0" aria-label="Email 1, desplázate para verlo entero"><img src="img/email-3.jpg" width="700" height="2637" alt="Email ‘A veces el cuerpo necesita recuperar’: presenta el pack equilibrio para cuerpo y mente" loading="lazy"></div>
-        <p>Conecta con una sensación, no con un producto.</p></article>
-      <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header>
-        <div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email ‘Cada ingrediente está ahí por algo’: explica los ingredientes de cada fórmula" loading="lazy"></div>
-        <p>Explica el porqué de cada fórmula con un diagrama sencillo.</p></article>
-      <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header>
-        <div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email ‘¡Hoy termina!’: último día para conseguir el pack con pastillero de regalo" loading="lazy"></div>
-        <p>Cierra con un último día claro y un regalo como empujón.</p></article>
+    <div class="emails rv">
+      <article class="mail"><header><b>El problema</b><span>Email 1</span></header><div class="screen" tabindex="0" aria-label="Email 1, desplázate para verlo entero"><img src="img/email-3.jpg" width="700" height="2637" alt="Email ‘A veces el cuerpo necesita recuperar’" loading="lazy"></div><p>Conecta con una sensación, no con un producto.</p></article>
+      <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header><div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email ‘Cada ingrediente está ahí por algo’" loading="lazy"></div><p>Explica el porqué de cada fórmula.</p></article>
+      <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header><div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email ‘¡Hoy termina!’" loading="lazy"></div><p>Último día y regalo como empujón.</p></article>
     </div>
-    <p class="hint">Desplázate dentro de cada email para verlo completo.</p>
-    <div class="flows reveal">
-      <h3>Más allá de la campaña: automatizaciones</h3>
-      <ul><li><b>Bienvenida</b>Primeros pasos para nuevos suscriptores.</li><li><b>Postcompra</b>Uso del producto y recompra.</li><li><b>Recomendación</b>Productos según lo que ya compró.</li><li><b>Flujo Beauty</b>Venta cruzada colágeno y Omega 3.</li><li><b>Reactivación</b>Compradores de colágeno y proteína de hace 90 días.</li><li><b>Black Friday</b>Early access, calendario de envíos y creatividades.</li></ul>
-      <p class="hint" style="margin-top:6px">También: flujos de ManyChat con disparadores y palabras clave, e integraciones con Zapier.</p>
-    </div>
+    <div class="flows rv"><span><b>Automatizaciones:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Flujo Beauty</span><span>Reactivación a 90 días</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
   </div>
 </section>
 
-<!-- ADS -->
-<section class="band case" id="ads">
-  <div class="wrap">
-    <div class="case-head reveal">
-      <h2>Paid media y vídeo<span class="it">Ideas que paran el scroll</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Stories 9:16 y vídeo</dd><dt>Canal</dt><dd>Meta Ads y apoyo en Google Ads</dd><dt>Edición</dt><dd>CapCut</dd></dl>
+<!-- ADS: horizontal -->
+<section class="case" id="ads" style="border-top:1px solid var(--line)">
+  <div class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="head rv"><h2>Paid media y <b>vídeo</b><span class="it">Ideas que paran el scroll</span></h2>
+        <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Canal</dt><dd>Meta Ads y apoyo en Google Ads</dd><dt>Edición</dt><dd>CapCut</dd></dl></div>
+      <div class="story rv" style="margin-bottom:0">
+        <div><h3>El reto</h3><p>En un feed lleno de botes que se parecen, el anuncio tiene <b>un segundo</b> para hacerse entender y otro para convencer.</p></div>
+        <div><h3>El enfoque</h3><p>Un recurso visual por anuncio: comparativa, problema y solución, síntomas tachados y, para el regalo, <b>formatos que piden jugar</b>.</p></div>
+        <div><h3>Qué hice yo</h3><p>Conceptos, copies, diseño, edición en CapCut y seguimiento en Meta Ads: segmentación, audiencias similares, frecuencia y remarketing.</p></div>
+      </div>
     </div>
-    <div class="story reveal">
-      <div><h3>El reto</h3><p>En un feed lleno de botes que se parecen entre sí, el anuncio tiene un segundo para hacerse entender y otro para convencer. También cuando lo que se promociona es un regalo, como el pastillero.</p></div>
-      <div><h3>El enfoque</h3><p>Un recurso visual claro por anuncio: comparativa frente a otras creatinas, problemas que se convierten en solución, síntomas tachados y, para el pastillero, formatos que piden interacción: un puzle que resolver y un “rompa el cristal en caso de”.</p></div>
-      <div><h3>Qué hice yo</h3><p>Conceptos creativos, copies, diseño y edición en CapCut, adaptación a ubicaciones, configuración y seguimiento en Meta Ads: segmentación, audiencias similares, frecuencia y remarketing.</p></div>
-    </div>
-
-    <div class="hl reveal">
-      <div class="txt"><h3>El pastillero, convertido en juego</h3><p>Para comunicar un regalo, un objeto naranja que nadie esperaba ver en un anuncio de suplementos, propuse dos ideas que se salen del anuncio de producto.</p><p><b>Resuelve el puzle:</b> la story invita a completar la imagen y a tocar “Lo quiero”.</p><p><b>Romper el cristal en caso de…</b> necesitar un extra de bienestar: el pastillero como objeto de emergencia.</p></div>
-      <figure><img src="img/story-a.jpg" width="600" height="1067" alt="Story ‘Resuelve el puzle’ con el pastillero de regalo dividido en piezas" loading="lazy"><figcaption>Resuelve el puzle</figcaption></figure>
-      <figure><img src="img/story-b.jpg" width="600" height="1067" alt="Story ‘Romper el cristal en caso de necesitar un extra de bienestar’ con el pastillero naranja tras un cristal" loading="lazy"><figcaption>Romper el cristal en caso de…</figcaption></figure>
-    </div>
-
-    <div class="perf reveal">
-      <figure><img src="img/paid-creatina.jpg" width="600" height="1067" alt="Anuncio de creatina: comparativa con otras creatinas" loading="lazy"><figcaption>Creatina · comparativa</figcaption></figure>
-      <figure><img src="img/paid-creatina-b.jpg" width="600" height="1067" alt="Anuncio de creatina: zumo cayendo en un vaso con hielo y el texto Una toma cada día" loading="lazy"><figcaption>Creatina · una toma cada día</figcaption></figure>
-      <figure><img src="img/paid-creatina-c.jpg" width="600" height="1067" alt="Anuncio de creatina: mano con el sobre monodosis y texto en curva" loading="lazy"><figcaption>Creatina · formato sobre</figcaption></figure>
-      <figure><img src="img/paid-calm-story.jpg" width="600" height="1067" alt="Anuncio Stay Calm: tus problemas, nuestra solución" loading="lazy"><figcaption>Stay Calm · problema y solución</figcaption></figure>
-      <figure><img src="img/paid-omega-a.jpg" width="600" height="1067" alt="Anuncio Omega 3+ con síntomas tachados" loading="lazy"><figcaption>Omega 3+ · síntomas tachados</figcaption></figure>
-      <figure><img src="img/paid-omega-b.jpg" width="600" height="1067" alt="Anuncio Omega 3+ con el bote abierto y las cápsulas cayendo" loading="lazy"><figcaption>Omega 3+ · bote abierto</figcaption></figure>
-    </div>
-    <div class="sub reveal" style="margin-top:clamp(48px,6vw,88px)"><div><h3>Vídeo, montado en CapCut</h3><p>Anuncios de Black Friday con un problema y su respuesta en 15 segundos, una pieza 360 de producto y un teaser de lanzamiento con formato cercano.</p></div></div>
-    <div class="vids reveal">
-      <figure><video src="img/bf-staycalm.mp4" poster="img/bf-staycalm-poster.jpg" muted loop playsinline preload="none" controls aria-label="Anuncio Stay Calm Black Friday, 15 segundos"></video><figcaption>Stay Calm · Ad Black Friday · 15 s</figcaption></figure>
-      <figure><video src="img/bf-omega.mp4" poster="img/bf-omega-poster.jpg" muted loop playsinline preload="none" controls aria-label="Anuncio Omega 3 Black Friday, 15 segundos"></video><figcaption>Omega 3+ · Ad Black Friday · 15 s</figcaption></figure>
-      <figure><video src="img/staycalm.mp4" poster="img/staycalm-poster.jpg" muted loop playsinline preload="none" controls aria-label="Vídeo 360 de Stay Calm, 10 segundos"></video><figcaption>Stay Calm · 360 de producto · 10 s</figcaption></figure>
-      <figure><video src="img/hydra.mp4" poster="img/hydra-poster.jpg" muted loop playsinline preload="none" controls aria-label="Teaser de lanzamiento Hydra+, 31 segundos"></video><figcaption>Hydra+ · teaser de lanzamiento · 31 s (con sonido)</figcaption></figure>
+  </div>
+  <div class="hs" id="hs">
+    <div class="pin">
+      <div class="intro"><div><h3>Desliza: la campaña <b>en movimiento</b></h3><p>Creatividades estáticas, stories interactivas y vídeos editados en CapCut.</p></div></div>
+      <div class="track" id="track">
+        <div class="card note"><h4>El pastillero, convertido en juego</h4><p>Un objeto naranja que nadie esperaba en un anuncio de suplementos.</p><p><b>Resuelve el puzle</b> y <b>Romper el cristal en caso de…</b> necesitar un extra de bienestar.</p></div>
+        <figure class="card big"><div class="pair"><img src="img/story-a.jpg" alt="Story ‘Resuelve el puzle’"><img src="img/story-b.jpg" alt="Story ‘Romper el cristal en caso de’"></div><figcaption>Stories interactivas del pastillero</figcaption></figure>
+        <figure class="card"><video src="img/bf-staycalm.mp4" poster="img/bf-staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Stay Calm Black Friday"></video><figcaption>Stay Calm · Ad BF · 15 s</figcaption></figure>
+        <figure class="card"><img src="img/paid-creatina.jpg" alt="Anuncio creatina comparativa" loading="lazy"><figcaption>Creatina · comparativa</figcaption></figure>
+        <figure class="card"><img src="img/paid-creatina-b.jpg" alt="Anuncio creatina una toma cada día" loading="lazy"><figcaption>Creatina · una toma cada día</figcaption></figure>
+        <figure class="card"><video src="img/bf-omega.mp4" poster="img/bf-omega-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Omega 3 Black Friday"></video><figcaption>Omega 3+ · Ad BF · 15 s</figcaption></figure>
+        <figure class="card"><img src="img/paid-omega-a.jpg" alt="Anuncio Omega 3 síntomas tachados" loading="lazy"><figcaption>Omega 3+ · síntomas tachados</figcaption></figure>
+        <figure class="card"><img src="img/paid-calm-story.jpg" alt="Anuncio Stay Calm problema y solución" loading="lazy"><figcaption>Stay Calm · problema y solución</figcaption></figure>
+        <figure class="card"><video src="img/staycalm.mp4" poster="img/staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo 360 Stay Calm"></video><figcaption>Stay Calm · 360 de producto</figcaption></figure>
+        <figure class="card"><img src="img/paid-creatina-c.jpg" alt="Anuncio creatina formato sobre" loading="lazy"><figcaption>Creatina · formato sobre</figcaption></figure>
+        <figure class="card"><video src="img/hydra.mp4" poster="img/hydra-poster.jpg" muted loop playsinline preload="none" controls aria-label="Teaser Hydra+"></video><figcaption>Hydra+ · teaser · 31 s (con sonido)</figcaption></figure>
+        <figure class="card"><img src="img/paid-omega-b.jpg" alt="Anuncio Omega 3 bote abierto" loading="lazy"><figcaption>Omega 3+ · bote abierto</figcaption></figure>
+      </div>
+      <div class="bar"><i></i></div>
     </div>
   </div>
 </section>
 
 <!-- REDES -->
-<section class="band case" id="redes">
+<section class="band case" id="redes" style="background:var(--paper)">
   <div class="wrap">
-    <div class="case-head reveal">
-      <h2>Redes sociales<span class="it">Enseñar primero, vender después</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Formato</dt><dd>Carrusel de 6 slides y 4 stories</dd><dt>Canal</dt><dd>Instagram</dd></dl>
+    <div class="head rv"><h2>Redes <b>sociales</b><span class="it">Enseñar primero, vender después</span></h2>
+      <dl class="meta"><dt>Marcas</dt><dd>Grow Nutrition y clientes de agencia</dd><dt>Formato</dt><dd>Carrusel de 6 slides y 4 stories</dd></dl></div>
+    <div class="story rv">
+      <div><h3>El reto</h3><p>Hablar de proteína <b>sin perder a nadie por el camino</b> y, en Black Friday, enseñar cuatro packs sin que las stories parecieran un catálogo.</p></div>
+      <div><h3>El enfoque</h3><p>Una pregunta por slide y una idea clave resaltada. En stories, <b>una necesidad por pantalla</b> con la misma estructura para comparar de un vistazo.</p></div>
+      <div><h3>Qué hice yo</h3><p>Planificación, guion visual y diseño. En agencia llevé a la vez Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa.</p></div>
     </div>
-    <div class="story reveal">
-      <div><h3>El reto</h3><p>Hablar de proteína sin perder a nadie por el camino y, en Black Friday, enseñar cuatro packs sin que las stories parecieran un catálogo.</p></div>
-      <div><h3>El enfoque</h3><p>En el carrusel, una pregunta por slide y una idea clave resaltada, con texturas reales del producto como hilo visual. En las stories, una necesidad por pantalla (piel, calma, defensas, músculo) y una estructura que se repite para comparar de un vistazo.</p></div>
-      <div><h3>Qué hice yo</h3><p>Planificación, guion visual y diseño de las piezas. En agencia gestioné en paralelo las redes de Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa: calendarios, copys y publicaciones.</p></div>
+    <div class="fan" id="fan">
+      <img style="--k:-2.5" src="img/car-1.jpg" alt="Slide 1 del carrusel de proteína"><img style="--k:-1.5" src="img/car-2.jpg" alt="Slide 2"><img style="--k:-.5" src="img/car-3.jpg" alt="Slide 3"><img style="--k:.5" src="img/car-4.jpg" alt="Slide 4"><img style="--k:1.5" src="img/car-5.jpg" alt="Slide 5"><img style="--k:2.5" src="img/car-6.jpg" alt="Slide 6">
     </div>
-
-    <div class="sub reveal"><div><h3>¿Cómo saber si una proteína es de calidad?</h3><p>Carrusel divulgativo de 6 slides.</p></div>
-      <div class="ctrl"><button type="button" id="prev" aria-label="Slide anterior">←</button><button type="button" id="next" aria-label="Slide siguiente">→</button></div></div>
-    <div class="rail reveal" id="rail" tabindex="0" aria-label="Carrusel de proteína">
-      <figure><img src="img/car-1.jpg" width="760" height="950" alt="Slide 1: ¿Cómo saber si una proteína es de calidad?"></figure>
-      <figure><img src="img/car-2.jpg" width="760" height="950" alt="Slide 2: tipos de proteína" loading="lazy"></figure>
-      <figure><img src="img/car-3.jpg" width="760" height="950" alt="Slide 3: cuánta proteína aporta de verdad" loading="lazy"></figure>
-      <figure><img src="img/car-4.jpg" width="760" height="950" alt="Slide 4: qué acompaña a la fórmula" loading="lazy"></figure>
-      <figure><img src="img/car-5.jpg" width="760" height="950" alt="Slide 5: qué encaja en tu rutina" loading="lazy"></figure>
-      <figure><img src="img/car-6.jpg" width="760" height="950" alt="Slide 6: no se trata de elegir lo más popular" loading="lazy"></figure>
+    <p class="fanlabel">¿Cómo saber si una proteína es de calidad? · carrusel de 6 slides</p>
+    <div class="stories rv">
+      <img src="img/sto-1.jpg" alt="Story pack piel" loading="lazy"><img src="img/sto-2.jpg" alt="Story pack calma" loading="lazy"><img src="img/sto-3.jpg" alt="Story pack defensas" loading="lazy"><img src="img/sto-4.jpg" alt="Story pack músculo" loading="lazy">
     </div>
-
-    <div class="stories reveal">
-      <img src="img/sto-1.jpg" width="600" height="1067" alt="Story pack piel: colágeno y omega 3" loading="lazy">
-      <img src="img/sto-2.jpg" width="600" height="1067" alt="Story pack calma: Triple Magnesio y Stay Calm" loading="lazy">
-      <img src="img/sto-3.jpg" width="600" height="1067" alt="Story pack defensas: vitamina D3 y omega 3" loading="lazy">
-      <img src="img/sto-4.jpg" width="600" height="1067" alt="Story pack músculo: proteína y creatina" loading="lazy">
-    </div>
-    <p class="hint">Stories de packs para Black Friday: una necesidad por pantalla.</p>
+    <p class="fanlabel" style="margin-top:30px">Stories de packs Black Friday: una necesidad por pantalla</p>
   </div>
 </section>
 
 <!-- LUNÉA -->
 <section class="band case" id="lunea">
   <div class="wrap">
-    <div class="case-head reveal">
-      <h2>LUNÉA STUDIO<span class="it">Una identidad que mira desde otro ángulo</span></h2>
-      <dl class="meta"><dt>Proyecto</dt><dd>Marca propia: branding y dirección creativa</dd><dt>Entregable</dt><dd>Brand Book en Figma</dd><dt>Año</dt><dd>2026</dd></dl>
+    <div class="head rv"><h2>LUNÉA <b>STUDIO</b><span class="it">Una identidad que mira desde otro ángulo</span></h2>
+      <dl class="meta"><dt>Proyecto</dt><dd>Marca propia: branding y dirección creativa</dd><dt>Entregable</dt><dd>Brand Book en Figma</dd></dl></div>
+    <div class="story rv">
+      <div><h3>El reto</h3><p>Dar identidad a un estudio pequeño que no quería parecer otra agencia más: <b>cuidado, con criterio y con carácter</b>.</p></div>
+      <div><h3>El enfoque</h3><p>Del manifiesto “Diseñar desde otro punto de vista” a un sistema: logotipo de trazos que se curvan, isotipo “LL”, arcos, manchas orgánicas y una amapola de línea.</p></div>
+      <div><h3>Qué hice yo</h3><p>Todo: naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, aplicaciones, servicios y CRM en Notion.</p></div>
     </div>
-    <div class="story reveal">
-      <div><h3>El reto</h3><p>Dar identidad a un estudio creativo pequeño que no quería parecer otra agencia más. Tenía que verse cuidado, con criterio y con carácter, sin caer en lo corporativo ni en lo recargado.</p></div>
-      <div><h3>El enfoque</h3><p>Partí del manifiesto, “Diseñar desde otro punto de vista”, y lo traduje en un sistema: un logotipo de trazos que se curvan y se cortan, un isotipo “LL”, arcos y barras para componer, manchas orgánicas como patrón y una amapola de línea como gesto delicado.</p></div>
-      <div><h3>Qué hice yo</h3><p>Todo el proyecto: naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, recursos gráficos, aplicaciones, catálogo de servicios y CRM en Notion.</p></div>
-    </div>
-
-    <div class="logos reveal"><img src="img/brand-logos.jpg" width="1600" height="431" alt="Logotipo LUNÉA STUDIO en cuatro combinaciones de color: blanco sobre buganvilla, buganvilla sobre mantequilla, buganvilla sobre lima y mantequilla sobre buganvilla"></div>
-
-    <div class="manifest reveal">
-      <blockquote>Diseñar desde otro punto de vista.</blockquote>
-      <div><p>Cada marca tiene algo propio que contar. LUNÉA combina creatividad, estrategia y sensibilidad estética para construir marcas que no solo se vean bien, sino que tengan algo que decir.</p><p><b>Creativa, artística, contemporánea, conceptual y cercana.</b></p></div>
-    </div>
-
-    <div class="bento reveal">
-      <div class="sys">
-        <div><h3 style="font-size:20px;margin-bottom:14px">Paleta</h3>
-          <div class="sw">
-            <div><span style="background:#741747"></span><em>Buganvilla #741747</em></div>
-            <div><span style="background:#F5E6A8"></span><em>Mantequilla #F5E6A8</em></div>
-            <div><span style="background:#B8D83D"></span><em>Lima #B8D83D</em></div>
-            <div><span style="background:#F7F2E9"></span><em>Marfil #F7F2E9</em></div>
-          </div></div>
-        <div class="type"><div><b>Aa</b><small>Syne SemiBold</small></div><div><i>Aa</i><small>Instrument Serif Italic</small></div></div>
-      </div>
-      <figure><img src="img/brand-pattern.jpg" width="700" height="1049" alt="Patrón de manchas orgánicas en mantequilla con el isotipo LL en buganvilla" loading="lazy"></figure>
-      <figure><img src="img/brand-poppy.jpg" width="700" height="1049" alt="Ilustración de una amapola dibujada con una sola línea buganvilla" loading="lazy"></figure>
-      <figure><img src="img/brand-cards.jpg" width="700" height="1049" alt="Tarjetas de visita con arcos y barras como recurso gráfico" loading="lazy"></figure>
-      <figure><img src="img/brand-palette.jpg" width="700" height="1049" alt="Paleta de color de la marca sobre amapolas amarillas" loading="lazy"></figure>
-      <figure class="wide" style="grid-column:span 2"><img src="img/brand-cups.jpg" width="700" height="1049" alt="Vasos con el logotipo en las tres combinaciones de la marca" style="aspect-ratio:4/3;object-position:center 40%" loading="lazy"></figure>
+    <div class="logos rv"><img src="img/brand-logos.jpg" width="1600" height="431" alt="Logotipo LUNÉA STUDIO en cuatro combinaciones de color" loading="lazy"></div>
+    <div class="bento">
+      <div class="man rv"><p class="q">Diseñar desde otro punto de vista.</p><p style="margin:0">Creativa, artística, contemporánea, conceptual y cercana.</p></div>
+      <figure class="rv"><img src="img/brand-pattern.jpg" alt="Patrón de manchas con el isotipo" loading="lazy"></figure>
+      <figure class="rv"><img src="img/brand-poppy.jpg" alt="Amapola de línea" loading="lazy"></figure>
+      <figure class="rv"><img src="img/brand-cards.jpg" alt="Tarjetas de visita" loading="lazy"></figure>
+      <figure class="rv"><img src="img/brand-palette.jpg" alt="Paleta de color" loading="lazy"></figure>
+      <figure class="wide rv"><img src="img/brand-cups.jpg" alt="Vasos con el logotipo" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCIA -->
-<section class="band case" id="experiencia">
+<!-- VALORES -->
+<section class="band" style="background:var(--paper);border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="case-head reveal"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch">Combino una visión analítica y orientada a resultados con sensibilidad creativa. Me interesa entender las marcas, detectar oportunidades y convertir ideas en acciones de marketing con sentido.</p></div>
-    <ol class="tl reveal">
-      <li><span>Actualidad</span><div><h3>Marketing Specialist · Grow Nutrition</h3><p class="org">Grupo Vikikos · marca de suplementación y ecommerce</p><p>Reposicionamiento de marca, estrategia de producto y packs, email marketing y automatización, paid media, contenido y vídeo, análisis de clientes, Shopify y TikTok Shop.</p></div></li>
-      <li><span>2025 – 2026</span><div><h3>Marketing digital · SMH Marketing &amp; Lambda</h3><p class="org">Agencia · de prácticas a equipo</p><p>Redes de varios clientes a la vez, creatividades y copies para Meta Ads, apoyo en Google Ads, actualización de webs en WordPress, apoyo en SEO, gestión de leads y comunicación de la Semana de la Innovación de la Universidad Francisco de Vitoria.</p></div></li>
-      <li><span>Proyecto propio</span><div><h3>Fundadora · LUNÉA STUDIO</h3><p class="org">Estudio creativo · branding, redes, ads y email</p><p>Identidad completa, catálogo de servicios y paquetes, y organización de clientes con un CRM en Notion.</p></div></li>
-      <li><span>Antes</span><div><h3>Ámbito comercial · unos 7 años</h3><p class="org">Atención y gestión de clientes</p><p>La base de cómo pienso el marketing: entender qué necesita quien compra.</p></div></li>
-      <li><span>Formación</span><div><h3>Grado en Marketing · Universidad Internacional de Valencia</h3><p class="org">Especialización en Project Management</p><p>Trabajo de Fin de Grado: plan de marketing para Hecoclima.</p></div></li>
+    <p class="eyebrow">Lo que me mueve</p>
+    <ul class="vals" id="vals">
+      <li><b>Curiosidad</b><span>Preguntar el porqué antes de diseñar el cómo.</span></li>
+      <li><b>Criterio</b><span>Cada decisión visual tiene una intención detrás.</span></li>
+      <li><b>Orden</b><span>Proyectos, clientes y calendario bajo control, con mi propio sistema en Notion.</span></li>
+      <li><b>Evolución</b><span>Medir, aprender y volver a probar.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="band" id="experiencia">
+  <div class="wrap">
+    <div class="head rv"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch;color:var(--soft)">Combino una visión <b>analítica</b> y orientada a resultados con <b>sensibilidad creativa</b>.</p></div>
+    <ol class="tl rv">
+      <li><span>Actualidad</span><div><h3>Marketing Specialist · Grow Nutrition</h3><p>Grupo Vikikos. Reposicionamiento, estrategia de producto y packs, email y automatización, paid media, contenido y vídeo, análisis de clientes, Shopify y TikTok Shop.</p></div></li>
+      <li><span>2025 – 2026</span><div><h3>Marketing digital · SMH Marketing &amp; Lambda</h3><p>Agencia, de prácticas a equipo. Redes de varios clientes, creatividades y copies para Meta Ads, apoyo en Google Ads, WordPress, SEO, leads y la Semana de la Innovación de la Universidad Francisco de Vitoria.</p></div></li>
+      <li><span>Proyecto propio</span><div><h3>Fundadora · LUNÉA STUDIO</h3><p>Identidad completa, catálogo de servicios y paquetes, y CRM en Notion.</p></div></li>
+      <li><span>Antes</span><div><h3>Ámbito comercial · unos 7 años</h3><p>La base de cómo pienso el marketing: entender qué necesita quien compra.</p></div></li>
+      <li><span>Formación</span><div><h3>Grado en Marketing · Universidad Internacional de Valencia</h3><p>Especialización en Project Management. TFG: plan de marketing para Hecoclima.</p></div></li>
     </ol>
-    <h3 class="toolh reveal">Herramientas</h3>
-    <dl class="tg reveal">
-      <div><dt>Diseño</dt><dd>Figma · Canva · Illustrator</dd></div>
-      <div><dt>Vídeo</dt><dd>CapCut</dd></div>
-      <div><dt>Redes</dt><dd>Metricool · Meta Business Suite</dd></div>
-      <div><dt>Paid media</dt><dd>Meta Ads · Google Ads</dd></div>
-      <div><dt>Email</dt><dd>ActiveCampaign · MailerLite · Klaviyo</dd></div>
-      <div><dt>Automatización</dt><dd>ManyChat · Zapier</dd></div>
+    <dl class="tg rv">
+      <div><dt>Diseño y vídeo</dt><dd>Figma · Canva · Illustrator · CapCut</dd></div>
+      <div><dt>Redes y paid</dt><dd>Metricool · Meta Business · Meta Ads · Google Ads</dd></div>
+      <div><dt>Email y automatización</dt><dd>ActiveCampaign · MailerLite · Klaviyo · ManyChat · Zapier</dd></div>
       <div><dt>Ecommerce</dt><dd>Shopify · TikTok Shop · Shopify Collabs</dd></div>
       <div><dt>Analítica</dt><dd>Google Analytics · Search Console · Tag Manager · Excel</dd></div>
       <div><dt>Gestión y web</dt><dd>Notion · Google Workspace · WordPress</dd></div>
@@ -507,61 +434,98 @@ nav::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(va
 </section>
 
 <!-- SOBRE MÍ -->
-<section class="band about" id="contacto">
-  <img class="poppy reveal" src="img/poppy-line.png" alt="" aria-hidden="true">
+<section class="band about" id="sobre-mi" style="background:var(--paper);border-top:1px solid var(--line)">
   <div class="wrap about-grid">
-    <div class="reveal">
-      <h2>Hola, soy Lusi.<span class="it" style="display:block">Pienso como estratega, trabajo como diseñadora.</span></h2>
-      <p>Estudié Marketing, pasé siete años trabajando cara a cara con clientes y después di el salto a una agencia y a una marca. Esa mezcla me dejó una costumbre: antes de diseñar nada, pregunto qué necesita de verdad quien va a comprar.</p><p>Lo que me hace distinta es que no me quedo en la idea. Miro los datos, propongo, diseño la pieza y la lanzo yo misma. Y me gusta el orden: llevo proyectos y clientes con mi propio sistema en Notion.</p>
-      <p>Busco un equipo donde estrategia y creatividad trabajen juntas. Y, en paralelo, sigo cuidando LUNÉA STUDIO, mi estudio para pequeños negocios.</p>
-      <ul class="skills"><li>Estrategia de marketing</li><li>Paid media</li><li>Email y automatización</li><li>Redes sociales</li><li>Analítica</li><li>Ecommerce</li><li>Diseño y vídeo</li><li>Project management</li></ul>
-      <div class="me">
-        <figure><img src="img/me-1.jpg" width="325" height="743" alt="Lusi grabando con el móvil durante un evento de marca" loading="lazy"></figure>
-        <figure><img src="img/me-2.jpg" width="400" height="703" alt="Lusi grabando a una ponente con el móvil en un evento" loading="lazy"></figure>
-      </div>
-      <p class="mecap">Grabando contenido en un evento de Grow Nutrition. También salgo del Figma.</p>
+    <div class="ring rv">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><text><textPath href="#cp">estrategia · campañas · diseño · analítica · datos · email · vídeo · </textPath></text></svg>
+      <img src="img/lusi.jpg" alt="Retrato de Lusi Córdoba sonriendo">
+      <i class="dot"></i>
     </div>
-    <div class="contact reveal">
-      <h3>Hablemos</h3>
-      <p>Si tienes una oferta, un proyecto o simplemente una idea, escríbeme. Respondo rápido.</p>
-      <div class="row"><span>Email</span><b id="mail">cplm.8.com@gmail.com</b></div>
-      <div class="row"><span>Teléfono</span><b><a href="tel:+34661354924" style="text-decoration:none">661 354 924</a></b></div>
-      <div class="row"><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/luisa-mar%C3%ADa-c%C3%B3rdoba-pozo-687a7a196/" rel="noopener">Luisa María Córdoba Pozo</a></b></div>
-      <div class="row"><span>Ubicación</span><b>Madrid · remoto o híbrido</b></div>
-      <button class="copy" type="button" id="copy">Copiar email</button>
-      <a class="copy" href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:var(--berry);border:1.5px solid var(--berry);margin-left:8px">Descargar PDF</a>
+    <div class="rv">
+      <h2>Hola, soy <b>Lusi</b>.<span class="it">Pienso como estratega, trabajo como diseñadora.</span></h2>
+      <p>Estudié Marketing, pasé siete años trabajando cara a cara con clientes y después di el salto a una agencia y a una marca. Esa mezcla me dejó una costumbre: antes de diseñar nada, pregunto <b>qué necesita de verdad quien va a comprar</b>.</p>
+      <p>Lo que me hace distinta es que no me quedo en la idea. Miro los datos, propongo, diseño la pieza y <b>la lanzo yo misma</b>. Y en paralelo cuido LUNÉA STUDIO, mi estudio para pequeños negocios.</p>
+      <div class="me"><figure><img src="img/me-1.jpg" alt="Lusi grabando con el móvil en un evento" loading="lazy"></figure><figure><img src="img/me-2.jpg" alt="Lusi grabando a una ponente" loading="lazy"></figure></div>
+      <p class="cap">Grabando contenido en un evento de Grow Nutrition. También salgo del Figma.</p>
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Lusi Córdoba · LUNÉA STUDIO</span><span><a href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener">Portfolio en PDF</a></span></div></footer>
+
+<!-- CONTACTO -->
+<section class="band contact" id="contacto">
+  <img class="poppy" src="img/poppy-line.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2><b>Hablemos.</b></h2>
+    <p class="it sub">Si tienes una oferta, un proyecto o una idea, escríbeme. Respondo rápido.</p>
+    <div class="cgrid">
+      <div class="rows">
+        <div class="row"><span>Email</span><b id="mail">cplm.8.com@gmail.com</b></div>
+        <div class="row"><span>Teléfono</span><b><a href="tel:+34661354924" style="text-decoration:none">661 354 924</a></b></div>
+        <div class="row"><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/luisa-mar%C3%ADa-c%C3%B3rdoba-pozo-687a7a196/" rel="noopener">Luisa María Córdoba Pozo</a></b></div>
+        <div class="row"><span>Ubicación</span><b>Madrid · remoto o híbrido</b></div>
+        <div class="btns"><button class="btn l" type="button" id="copy">Copiar email</button><a class="btn o" href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Lusi Córdoba · LUNÉA STUDIO</span><span>Hecho con criterio, café y muchos datos</span></div></footer>
 
 <script>
 {
-  const rail=document.getElementById('rail');
-  const step=()=>{const f=rail.querySelector('figure');return f?f.getBoundingClientRect().width+14:300};
-  document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-  document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
-  const btn=document.getElementById('copy');
-  btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent.trim());btn.textContent='Email copiado'}catch(e){btn.textContent=document.getElementById('mail').textContent.trim()}setTimeout(()=>btn.textContent='Copiar email',2200)});
-  const vs=document.querySelectorAll('.vids video');
-  if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(v.muted){const pr=v.play();if(pr)pr.catch(()=>{})}}else v.pause()}),{threshold:.5});vs.forEach(v=>vo.observe(v))}
-  const hero=document.querySelector('.hero');
-  document.querySelectorAll('.split .w').forEach((w,wi)=>{const t=w.textContent;w.textContent='';[...t].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.style.setProperty('--i',i+wi*5);w.appendChild(sp)})});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('go')));
-  const rs=[...document.querySelectorAll('#roles span')];let ri=0;
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!red)setInterval(()=>{rs[ri].classList.remove('on');ri=(ri+1)%rs.length;rs[ri].classList.add('on')},1800);
-  ['.bento','.insights','.perf','.vids','.stories','.emails','.flows ul','.hl','.me'].forEach(q=>document.querySelectorAll(q).forEach(c=>[...c.children].forEach((k,i)=>{k.classList.add('kid');k.style.setProperty('--i',i)})));
-  document.querySelectorAll('.logos,.manifest').forEach(k=>{k.classList.add('kid');k.style.setProperty('--i',0)});
-  const nav=document.querySelector('nav');const arcs=document.querySelector('.arcs');
-  const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);nav.style.setProperty('--p',p.toFixed(4));if(!red&&arcs&&h.scrollTop<1200)arcs.style.translate='0 '+(h.scrollTop*0.18).toFixed(1)+'px'};
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const hero=document.querySelector('.hero');
+  // loader
+  let seen=false;try{seen=sessionStorage.getItem('lc-intro')==='1'}catch(e){}
+  if(!red&&!seen){
+    const L=document.createElement('div');L.className='loader';L.setAttribute('aria-hidden','true');
+    L.innerHTML='<svg viewBox="0 0 520 260"><text x="50%" y="200" text-anchor="middle">Lusi</text></svg><small>Portfolio · 2026</small>';
+    document.body.appendChild(L);
+    setTimeout(()=>{L.classList.add('out');hero.classList.add('go')},2300);
+    setTimeout(()=>L.remove(),3400);
+    try{sessionStorage.setItem('lc-intro','1')}catch(e){}
+  }else hero.classList.add('go');
+  // floats parallax
+  const fl=[...document.querySelectorAll('.float')];let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv,.head,.fan').forEach(el=>io.observe(el));
+  // typewriter
+  const T=document.getElementById('type');const chars=[];
+  if(!red){
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;chars.push(s);f.appendChild(s)});c.replaceWith(f)}else walk(c)})};
+    walk(T);const caret=document.createElement('span');caret.className='caret';T.appendChild(caret);
+    const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();let i=0;const t=setInterval(()=>{if(i>=chars.length){clearInterval(t);return}chars[i].classList.add('on');chars[i].after(caret);i++},28)}},{threshold:.5});
+    tio.observe(T);
+  }
+  // count up
   const fmt=(v,d)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const cnt=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cnt.unobserve(x.target);const b=x.target,to=+b.dataset.to,d=+(b.dataset.dec||0),suf=b.dataset.suf||'';if(red)return;const t0=performance.now(),D=1400;const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);b.textContent=fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
-  document.querySelectorAll('[data-to]').forEach(b=>cnt.observe(b));
-  const els=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||red)return;cio.unobserve(x.target);const b=x.target,to=+b.dataset.to,d=+(b.dataset.dec||0),suf=b.dataset.suf||'';const t0=performance.now();const tk=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}),{threshold:.6});
+  document.querySelectorAll('[data-to]').forEach(b=>cio.observe(b));
+  // horizontal pin
+  const hs=document.getElementById('hs'),track=document.getElementById('track'),bar=hs.querySelector('.bar');
+  const wide=matchMedia('(min-width: 761px)');
+  const size=()=>{if(!wide.matches){hs.style.removeProperty('--h');return}const extra=track.scrollWidth-innerWidth;hs.style.setProperty('--h',(innerHeight+Math.max(0,extra))+'px')};
+  size();addEventListener('resize',size);
+  // videos play when visible
+  const vs=document.querySelectorAll('.track video');
+  const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting&&!red&&v.muted){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.5});
+  vs.forEach(v=>vo.observe(v));
+  // values light up
+  const vals=[...document.querySelectorAll('#vals li')];
+  // loop
+  const prog=document.getElementById('prog');
+  const frame=()=>{
+    const h=document.documentElement,y=h.scrollTop;
+    prog.style.setProperty('--p',(y/((h.scrollHeight-h.clientHeight)||1)).toFixed(4));
+    if(!red&&y<innerHeight*1.2)fl.forEach(f=>{const s=+f.dataset.s;f.style.setProperty('--x',(mx*s*60).toFixed(1)+'px');f.style.setProperty('--y',(-y*s+my*s*60).toFixed(1)+'px')});
+    if(wide.matches){const r=hs.getBoundingClientRect();const tot=hs.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/(tot||1)));const extra=Math.max(0,track.scrollWidth-innerWidth);track.style.transform='translate3d('+(-p*extra).toFixed(1)+'px,0,0)';bar.style.setProperty('--hp',p.toFixed(3))}
+    const mid=innerHeight*.55;vals.forEach(li=>{const r=li.getBoundingClientRect();li.classList.toggle('lit',r.top<mid&&r.bottom>mid)});
+    requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);
+  // copy
+  const btn=document.getElementById('copy');
+  btn.addEventListener('click',async()=>{const m=document.getElementById('mail').textContent.trim();try{await navigator.clipboard.writeText(m);btn.textContent='Email copiado'}catch(e){btn.textContent=m}setTimeout(()=>btn.textContent='Copiar email',2200)});
 }
 </script>
 </body>
