@@ -10,14 +10,14 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cercana y segura, primera persona, frases cortas con palabras clave en negrita.
-   IDEA: un estudio de mesa: piezas reales sueltas sobre papel marfil que se ordenan al hacer scroll.
-   PICTURE: tarjetas de su trabajo flotando alrededor del nombre; abanico de slides; galería que corre en horizontal.
-   COLOUR and TYPE: marfil de base y buganvilla para el texto; mantequilla y lima solo como acento. Syne Regular con clave en Bold, Instrument Serif Italic, Instrument Sans.
-   LAYOUT: entrada con la firma dibujada, portada con tarjetas, manifiesto a máquina, método, casos, galería horizontal, sobre mí con foto en anillo, contacto. */
-:root{color-scheme:light;--berry:#741747;--butter:#F5E6A8;--lime:#B8D83D;--ivory:#F7F2E9;--paper:#FBF8F2;--ink:#3b1026;--soft:#7a5b69;--line:#e6dccb}
+/* VOICE: cercana, primera persona, frases cortas; la máquina de escribir pone la voz del estudio.
+   IDEA: un estudio creativo que se recorre como una mesa de trabajo: piezas que giran, cuelgan, se apilan y se abren.
+   PICTURE: anillo 3D de piezas reales en la portada; tarjetas colgadas de un hilo; pilas de posts; mosaico en movimiento.
+   COLOUR and TYPE: buganvilla para los bloques fuertes, marfil de base, mantequilla y lima de acento; Syne, Instrument Serif Italic, Instrument Sans y Courier Prime.
+   LAYOUT: entrada dibujada, portada, manifiesto, qué hago, mosaico, casos, pilas de redes, datos, sobre mí, experiencia, HABLEMOS que se abre en círculo. */
+:root{color-scheme:light;--berry:#741747;--deep:#4a0e2d;--butter:#F5E6A8;--lime:#B8D83D;--ivory:#F7F2E9;--paper:#FBF8F2;--ink:#3b1026;--soft:#7a5b69;--line:#e6dccb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--ivory);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -25,147 +25,157 @@ img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
 b,strong{font-weight:600}
 h1,h2,h3{font-family:Syne,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance;color:var(--berry)}
-h2 b,h1 b,h3 b{font-weight:700}
+h2 b,h3 b{font-weight:700}
 .it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(64px,9vw,140px) max(5vw,16px)}
-.eyebrow{font-size:14px;color:var(--soft);margin:0 0 14px}
-.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:13.5px;font-weight:600}
-mark{background:linear-gradient(transparent 55%,var(--butter) 55%);color:inherit;padding:0 2px}
+.band{padding:clamp(72px,9vw,140px) max(5vw,16px)}
+.label{font-family:"Courier Prime",monospace;font-size:13.5px;color:var(--soft);margin:0 0 12px}
+.title{font-size:clamp(40px,5.6vw,76px);text-align:center;letter-spacing:-.02em}
+.subt{text-align:center;color:var(--soft);margin:12px auto 0;max-width:52ch}
+.hl{display:inline-block;background:var(--lime);color:var(--ink);border-radius:8px;padding:0 .25em;text-transform:none;font-style:italic}
 
 /* loader */
-.loader{position:fixed;inset:0;z-index:50;background:var(--ivory);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.loader{position:fixed;inset:0;z-index:60;background:var(--berry);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
 .loader.out{transform:translateY(-100%)}
-.loader svg{width:min(70vw,520px);overflow:visible}
-.loader text{font:italic 210px "Instrument Serif",serif;fill:transparent;stroke:var(--berry);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.9s ease forwards,fillin .6s 1.6s forwards}
-.loader small{position:absolute;bottom:40px;font-size:14px;color:var(--soft)}
-@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill:var(--berry)}}
+.loader svg{width:min(60vw,420px);overflow:visible}
+.loader text{font:italic 220px "Instrument Serif",serif;fill:transparent;stroke:var(--butter);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.9s ease forwards,fillin .6s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill:var(--butter)}}
 
 /* nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(251,248,242,.82);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;max-width:calc(100% - 24px)}
-nav .lg{font-family:Syne;font-weight:700;color:var(--berry);padding:0 12px 0 10px;text-decoration:none;white-space:nowrap}
-nav .lk{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav .lk a{text-decoration:none;font-size:14.5px;padding:9px 13px;border-radius:99px;white-space:nowrap}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(251,248,242,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;max-width:calc(100% - 24px)}
+nav .lg{font-family:"Instrument Serif";font-style:italic;font-size:24px;color:var(--berry);padding:0 12px;text-decoration:none;line-height:1}
+nav .lk{display:flex;gap:2px}
+nav .lk a{text-decoration:none;font-size:14px;padding:9px 12px;border-radius:99px;white-space:nowrap}
 nav .lk a:hover,nav .lk a:focus-visible{background:var(--butter);outline:none}
-nav .cta{background:var(--berry);color:var(--ivory)!important}
-nav .cta:hover{background:var(--ink)!important}
-.prog{position:fixed;left:0;top:0;height:3px;background:var(--lime);width:calc(var(--p,0)*100%);z-index:21}
-@media(max-width:720px){nav .lk a:not(.cta){display:none}}
+nav button{border:0;background:var(--berry);color:var(--ivory);font:600 14px "Instrument Sans";padding:10px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--deep)}
+nav button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:760px){nav .lk{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px max(5vw,16px) 90px;overflow:hidden}
-.hero h1{font-size:clamp(64px,13vw,196px);letter-spacing:-.035em;line-height:.88;font-weight:400;position:relative;z-index:2}
-.hero h1 b{font-weight:700}
-.hero .role{font-size:clamp(26px,3.6vw,48px);color:var(--ink);margin:18px 0 0;position:relative;z-index:2}
-.hero .lead{max-width:46ch;margin:22px auto 0;font-size:18px;position:relative;z-index:2;background:rgba(247,242,233,.85);border-radius:14px;padding:4px 10px}
-.hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;position:relative;z-index:2}
-.chip{border:1px solid var(--berry);color:var(--berry);border-radius:99px;padding:6px 14px;font-size:14px;background:var(--ivory)}
-.chip.on{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:600}
-.float{position:absolute;z-index:1;width:var(--w);border-radius:14px;box-shadow:0 26px 50px -24px rgba(59,16,38,.45);transform:translate3d(var(--x,0),var(--y,0),0) rotate(var(--r));transition:opacity 1s ease;will-change:transform}
-.js .float{opacity:0}.js .go .float{opacity:1}
-.hero>div{position:relative;z-index:2}
-.f1{--w:clamp(100px,10vw,170px);--r:-9deg;left:2.5%;top:12%}
-.f2{--w:clamp(100px,10vw,160px);--r:7deg;right:3%;top:12%}
-.f3{--w:clamp(110px,12vw,190px);--r:5deg;left:6%;bottom:6%}
-.f4{--w:clamp(100px,11vw,170px);--r:-6deg;right:6%;bottom:6%}
-.f5{--w:clamp(80px,7vw,120px);--r:12deg;left:22%;top:4%}
-.f6{--w:clamp(80px,7vw,120px);--r:-12deg;right:24%;bottom:3%}
-.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);z-index:2}
-@media(max-width:720px){.f5,.f6{display:none}.f1{top:9%;left:-4%}.f2{top:8%;right:-4%}.f3{bottom:3%;left:-3%}.f4{bottom:4%;right:-3%}.hero .lead{font-size:16.5px}}
+.hero{position:relative;height:100svh;min-height:620px;background:radial-gradient(120% 80% at 50% 40%,#8a2257 0%,var(--berry) 45%,var(--deep) 100%);color:var(--ivory);overflow:hidden;--cw:clamp(120px,13vw,200px);--rad:clamp(300px,36vw,560px)}
+.stage{position:absolute;inset:0;perspective:1300px;display:grid;place-items:center}
+.ringw{transform-style:preserve-3d;transform:translateY(calc(6vh + var(--ry,0px))) rotateX(-9deg)}
+.spin{position:relative;width:1px;height:1px;transform-style:preserve-3d;animation:rot 46s linear infinite}
+.spin img{max-width:none;position:absolute;left:calc(var(--cw) / -2);top:calc(var(--cw) * -0.75);width:var(--cw);aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 30px 50px -20px rgba(0,0,0,.55);transform:rotateY(calc(var(--i) * 36deg)) translateZ(var(--rad))}
+@keyframes rot{to{transform:rotateY(-360deg)}}
+.hero .tw{position:relative;z-index:3;margin:0;font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(24px,3.4vw,48px);line-height:1.25;text-transform:uppercase;text-align:center;max-width:18ch;min-height:3.8em;display:grid;place-items:center;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .tw .hl{text-shadow:none}
+.hero .tw>span{background:rgba(74,14,45,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:.25em .5em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cur{display:inline-block;width:.5em;height:.12em;background:var(--lime);vertical-align:-.05em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .who{position:absolute;left:max(5vw,16px);bottom:clamp(20px,4vh,40px);z-index:3}
+.hero .who h1{font-size:clamp(30px,3.4vw,46px);color:var(--ivory);font-weight:700;letter-spacing:-.02em}
+.hero .who p{margin:4px 0 0;font-size:clamp(20px,2vw,26px);color:var(--butter)}
+.hero .meta{position:absolute;right:max(5vw,16px);bottom:clamp(20px,4vh,40px);z-index:3;text-align:right;font-family:"Courier Prime";font-size:14px}
+.hero .meta span{display:inline-block;background:var(--lime);color:var(--ink);border-radius:99px;padding:3px 10px;font-family:"Instrument Sans";font-weight:600;margin-bottom:6px}
+@media(max-width:700px){.hero .meta{display:none}.hero{--cw:96px;--rad:210px}}
 
 /* manifesto */
-.mani{background:var(--paper);border-block:1px solid var(--line)}
-.mani p.type{font-family:Syne;font-size:clamp(26px,3.6vw,50px);line-height:1.18;color:var(--berry);max-width:22ch;margin:0}
-.mani p.type b{font-weight:700}
-.type .c{opacity:.12;transition:opacity .2s}
-.type .c.on{opacity:1}
-.caret{display:inline-block;width:.06em;height:.9em;background:var(--lime);vertical-align:-.08em;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.mani .sig{display:flex;align-items:center;gap:14px;margin-top:34px;color:var(--soft)}
-.mani .sig img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.mani{position:relative;text-align:center;overflow:hidden}
+.mani .tp{font-family:"Courier Prime",monospace;font-weight:700;font-size:clamp(24px,3.3vw,46px);line-height:1.28;text-transform:uppercase;color:var(--ink);max-width:26ch;margin:0 auto}
+.js .tp .c{opacity:0}.js .tp .c.on{opacity:1}
+.tag{position:absolute;font-family:"Courier Prime";font-size:clamp(12px,1.1vw,15px);padding:4px 12px;border-radius:99px;background:var(--butter);color:var(--ink);transform:rotate(var(--r));box-shadow:0 8px 18px -10px rgba(59,16,38,.4);transition:opacity .8s}
+.js .tag{opacity:0}.js .mani.in .tag{opacity:1}
+.tag.l{background:var(--lime)}.tag.p{background:var(--berry);color:var(--ivory)}
+@media(max-width:700px){.tag{display:none}}
 
-/* método */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:44px}
-.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 24px 30px;min-height:300px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.step:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 50px -30px rgba(59,16,38,.35)}
-.step .qq{width:64px;height:64px;margin-bottom:auto}
-.step h3{font-size:30px;margin:28px 0 8px}
-.step p{margin:0;color:var(--soft)}
-.q1{background:var(--berry);border-radius:64px 0 0 0}.q2{background:var(--lime);border-radius:0 64px 0 0}.q3{background:var(--butter);border-radius:0 0 64px 0}.q4{border:2.5px solid var(--berry);border-radius:0 0 0 64px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.step{min-height:0}}
+/* qué hago */
+.svc{background:var(--butter);overflow:hidden;padding-inline:0}
+.line{position:relative;margin-top:clamp(40px,5vw,70px);overflow-x:auto;scrollbar-width:none;padding-bottom:30px}
+.line::-webkit-scrollbar{display:none}
+.line .inner{position:relative;display:flex;gap:clamp(14px,2vw,26px);width:max-content;padding:0 max(5vw,16px);align-items:flex-start}
+.line svg.rope{position:absolute;left:0;top:0;width:100%;height:80px;pointer-events:none}
+.hang{position:relative;width:clamp(180px,17vw,230px);padding-top:var(--drop);transform-origin:50% 0;animation:sway 5s ease-in-out infinite;animation-delay:var(--d)}
+.hang::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--drop) + 4px);background:var(--ink);opacity:.55}
+.hang::after{content:"";position:absolute;left:calc(50% - 6px);top:calc(var(--drop) - 4px);width:12px;height:12px;border-radius:50%;background:var(--ink);z-index:2}
+.hang .cd{border-radius:16px;padding:22px 20px 24px;min-height:250px;display:flex;flex-direction:column;box-shadow:0 26px 40px -26px rgba(59,16,38,.55);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hang:hover .cd{transform:rotate(-3deg) translateY(6px)}
+.hang .cd small{font-family:"Courier Prime";font-size:13px;opacity:.75}
+.hang .cd h3{font-size:26px;font-weight:700;color:inherit;margin:auto 0 8px}
+.hang .cd p{margin:0;font-size:14.5px;line-height:1.45}
+.c1{background:var(--ivory)}.c2{background:var(--berry);color:var(--ivory)}.c3{background:#fff}.c4{background:var(--lime)}.c5{background:var(--deep);color:var(--butter)}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.hint{font-family:"Courier Prime";font-size:13.5px;color:var(--soft);text-align:center;margin:10px 0 0}
 
-/* case heads */
-.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
-.head h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.02em}
-.head h2 .it{display:block;font-size:.6em;color:var(--ink);margin-top:10px;letter-spacing:0}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
-.meta dt{color:var(--soft)}.meta dd{margin:0;font-weight:600}
-.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-bottom:clamp(40px,5vw,64px)}
-.story h3{font-size:19px;font-weight:600;margin-bottom:8px}
+/* mosaic */
+.mosaic{background:var(--deep);padding:clamp(18px,2vw,26px) 0;overflow:hidden;display:grid;gap:clamp(12px,1.4vw,18px)}
+.mrow{display:flex;gap:clamp(12px,1.4vw,18px);width:max-content;animation:mq var(--t,70s) linear infinite}
+.mrow.rev{animation-direction:reverse}
+.mosaic:hover .mrow{animation-play-state:paused}
+.tile{position:relative;flex:none;height:clamp(180px,22vw,300px);border-radius:14px;overflow:hidden;margin:0}
+.tile img{height:100%;width:auto;max-width:none;object-fit:cover}
+.tile figcaption{position:absolute;left:10px;bottom:10px;font-family:"Courier Prime";font-size:12.5px;background:rgba(251,248,242,.92);color:var(--ink);border-radius:99px;padding:3px 10px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* cases */
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.head h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.02em}
+.head h2 .it{display:block;font-size:.58em;color:var(--ink);margin-top:10px;letter-spacing:0}
+.mt{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
+.mt dt{color:var(--soft);font-family:"Courier Prime"}.mt dd{margin:0;font-weight:600}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-bottom:clamp(40px,5vw,60px)}
+.story h3{font-family:"Courier Prime";font-weight:700;font-size:15px;text-transform:uppercase;color:var(--berry);margin-bottom:8px}
 .story p{margin:0}
 @media(max-width:860px){.head,.story{grid-template-columns:1fr}}
-.case+.case{border-top:1px solid var(--line)}
 
-/* scallops */
-.scal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.sc{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:16%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.sc:hover{transform:rotate(18deg)}
-.sc>div{transition:transform 1s cubic-bezier(.2,.8,.2,1)}.sc:hover>div{transform:rotate(-18deg)}
-.sc b.n{font-family:Syne;font-weight:700;font-size:clamp(44px,5.4vw,78px);line-height:1;display:block;letter-spacing:-.03em}
-.sc span{display:block;font-size:clamp(13px,1.15vw,16px);line-height:1.35;margin-top:8px}
-.s1{background:var(--berry);color:var(--ivory)}.s2{background:var(--lime)}.s3{background:var(--butter)}
-.scnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:18px;color:var(--soft);font-size:15px}
-@media(max-width:760px){.scal,.scnote{grid-template-columns:1fr}.sc{max-width:320px;margin:0 auto}.scnote{display:none}.sc span{font-size:15px}}
-
-/* emails */
 .emails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
 .mail{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 18px}
 .mail header{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 12px}
 .mail header b{font-family:Syne;font-weight:700;color:var(--berry)}
-.mail header span{font-size:13px;color:var(--soft)}
+.mail header span{font-size:13px;color:var(--soft);font-family:"Courier Prime"}
 .screen{height:clamp(440px,62vh,620px);overflow-y:auto;border-radius:10px;background:#fff;scrollbar-width:thin}
 .screen:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .mail p{font-size:14.5px;margin:12px 4px 0;color:var(--soft)}
-.flows{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.flows{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .flows span{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;font-size:15px}
-.flows span b{color:var(--berry)}
 @media(max-width:860px){.emails{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.mail{flex:0 0 82%;scroll-snap-align:start}}
 
-/* horizontal gallery */
-.hs{position:relative;height:var(--h,320vh)}
-.hs .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:80px 0 40px}
-.hs .intro{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+/* horizontal ads */
+.hs{position:relative;height:var(--h,320vh);background:var(--paper);border-top:1px solid var(--line)}
+.hs .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:80px 0 40px}
+.hs .intro{padding:0 max(5vw,16px)}
 .hs .intro h3{font-size:clamp(28px,3.4vw,46px)}
-.hs .intro p{margin:6px 0 0;color:var(--soft);max-width:52ch}
+.hs .intro p{margin:6px 0 0;color:var(--soft)}
 .track{display:flex;gap:22px;padding:0 max(5vw,16px);width:max-content;will-change:transform}
 .card{flex:none;width:clamp(200px,19vw,270px);margin:0}
-.card img,.card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--paper);box-shadow:0 24px 44px -26px rgba(59,16,38,.5)}
-.card figcaption{font-size:13.5px;color:var(--soft);margin-top:10px}
+.card img,.card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--line);box-shadow:0 24px 44px -26px rgba(59,16,38,.5)}
+.card figcaption{font-family:"Courier Prime";font-size:13px;color:var(--soft);margin-top:10px}
 .card.big{width:clamp(320px,34vw,480px)}
 .card.big .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card.note{width:clamp(260px,26vw,360px);align-self:center;background:var(--butter);border-radius:20px;padding:28px}
 .card.note h4{font-family:Syne;font-weight:700;color:var(--berry);font-size:24px;margin:0 0 10px;line-height:1.1}
 .card.note p{margin:0 0 8px;font-size:15px}
 .hs .bar{margin:0 max(5vw,16px);height:2px;background:var(--line);position:relative}
-.hs .bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--hp,0)*100%);background:var(--berry)}
-@media(max-width:760px){.hs{height:auto}.hs .pin{position:static;height:auto;padding:0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;transform:none!important}.card{scroll-snap-align:start;width:62vw}.card.big{width:86vw}.card.note{width:76vw}.hs .bar{display:none}}
+.hs .bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--hp,0) * 100%);background:var(--berry)}
+@media(max-width:760px){.hs{height:auto}.hs .pin{position:static;height:auto;padding:60px 0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;transform:none!important}.card{scroll-snap-align:start;width:62vw}.card.big{width:86vw}.card.note{width:76vw}.hs .bar{display:none}}
 
-/* fan */
-.fan{position:relative;height:clamp(340px,38vw,520px);margin-top:10px}
-.fan img{position:absolute;left:50%;top:50%;width:clamp(170px,18vw,250px);aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 24px 44px -24px rgba(59,16,38,.5);transform:translate(-50%,-50%) translateX(calc(var(--k)*18px)) rotate(calc(var(--k)*4deg));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.fan.in img{transform:translate(-50%,-50%) translateX(calc(var(--k)*min(15vw,205px))) translateY(calc(var(--k)*var(--k)*6px)) rotate(calc(var(--k)*5deg))}
-.fan.in img:hover{transform:translate(-50%,-50%) translateX(calc(var(--k)*min(15vw,205px))) translateY(-24px) rotate(0deg) scale(1.06);z-index:5}
-.fanlabel{text-align:center;color:var(--soft);font-size:14.5px}
-@media(max-width:760px){.fan{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fan img,.fan.in img,.fan.in img:hover{position:static;transform:none;width:100%}}
-.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:clamp(48px,6vw,80px)}
-.stories img{border-radius:18px;aspect-ratio:9/16;object-fit:cover;width:100%;box-shadow:0 18px 40px -24px rgba(59,16,38,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.stories img:nth-child(odd){transform:rotate(-2deg)}.stories img:nth-child(even){transform:rotate(2deg) translateY(18px)}
-.stories img:hover{transform:rotate(0) translateY(-8px) scale(1.03)}
-@media(max-width:700px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* decks */
+.decks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(40px,5vw,64px)}
+.deck{display:flex;flex-direction:column;align-items:center;gap:22px}
+.pile{position:relative;width:100%;max-width:250px;aspect-ratio:4/5;cursor:pointer;border:0;padding:0;background:none}
+.pile.tall{aspect-ratio:9/14}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;border:6px solid #fff;box-shadow:0 18px 34px -20px rgba(59,16,38,.55);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.pile:focus-visible{outline:3px solid var(--lime);outline-offset:8px;border-radius:16px}
+.deck p{margin:0;text-align:center;font-size:15px}
+.deck p small{display:block;font-family:"Courier Prime";color:var(--soft)}
+@media(max-width:860px){.decks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* datos */
+.datos{background:var(--butter)}
+.scal{display:flex;justify-content:center;flex-wrap:wrap;margin-top:clamp(36px,5vw,60px)}
+.sc{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E");width:clamp(220px,22vw,300px);aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:0;margin:0 -.8vw;transform:rotate(var(--r));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.sc>div{width:70%}
+.sc:hover{transform:rotate(0) scale(1.05);z-index:2}
+.sc b.n{white-space:nowrap;font-family:Syne;font-weight:700;font-size:clamp(40px,4.2vw,62px);line-height:1;display:block;letter-spacing:-.03em}
+.sc span{display:block;font-size:clamp(13px,1vw,14.5px);line-height:1.35;margin-top:8px}
+.sc i{font-family:"Courier Prime";font-style:normal;font-size:12px;display:block;margin-top:8px;opacity:.75}
+.s1{background:var(--ivory)}.s2{background:var(--berry);color:var(--ivory)}.s3{background:var(--lime)}.s4{background:var(--deep);color:var(--butter)}
+@media(max-width:760px){.sc{margin:-8px auto;width:min(80vw,300px)}}
 
 /* lunéa */
 .logos{border-radius:20px;overflow:hidden}
+.logos img{width:100%}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
 .bento figure{margin:0;border-radius:16px;overflow:hidden;background:var(--paper)}
 .bento img{width:100%;height:100%;object-fit:cover;aspect-ratio:2/3;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -175,216 +185,222 @@ nav .cta:hover{background:var(--ink)!important}
 .bento .wide{grid-column:span 2}.bento .wide img{aspect-ratio:4/3;object-position:center 40%}
 @media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* values */
-.vals{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.vals li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(10px,1.6vw,20px) 0;border-bottom:1px solid var(--line);cursor:default}
-.vals b{font-family:Syne;font-weight:700;font-size:clamp(40px,7.5vw,118px);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--berry);transition:color .5s}
-.vals li:hover b,.vals li.lit b{color:var(--berry)}
-.vals span{color:var(--soft);max-width:30ch;text-align:right;font-size:15.5px}
-@media(max-width:620px){.vals li{flex-direction:column;align-items:flex-start;gap:4px}.vals span{text-align:left}}
+/* sobre mí */
+.about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,100px);align-items:center}
+.frame{position:relative;width:min(100%,430px);aspect-ratio:1;margin:0 auto}
+.frame .sca{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 0c11 0 17 12 27 15s23-3 31 4 5 21 11 30 20 11 23 22-7 19-7 29 10 18 7 29-17 13-23 22-3 23-11 30-21 1-31 4-16 15-27 15-17-12-27-15-23 3-31-4-5-21-11-30-20-11-23-22 7-19 7-29-10-18-7-29 17-13 23-22 3-23 11-30 21-1 31-4 16-15 27-15z'/%3E%3C/svg%3E");position:absolute;inset:6%;background:conic-gradient(var(--lime) 0 25%,var(--butter) 0 50%,var(--berry) 0 75%,var(--butter) 0);-webkit-mask:var(--m) center/100% 100%;mask:var(--m) center/100% 100%;animation:spin 30s linear infinite}
+.frame img{position:absolute;inset:17%;width:66%;height:66%;object-fit:cover;border-radius:50%;border:6px solid var(--paper)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite reverse}
+.frame text{font:700 9.5px "Courier Prime";fill:var(--berry);letter-spacing:1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{font-size:clamp(40px,5.4vw,72px)}
+.about p{max-width:54ch}
+.vals{list-style:none;margin:30px 0 0;padding:0;counter-reset:v}
+.vals li{counter-increment:v;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.vals li::before{content:counter(v);font-family:"Courier Prime";font-size:13px;width:26px;height:26px;border:1.5px solid var(--berry);border-radius:50%;display:inline-grid;place-items:center;flex:none;color:var(--berry);transform:translateY(-4px)}
+.vals b{font-family:Syne;font-weight:700;font-size:clamp(26px,3vw,40px);text-transform:uppercase;color:var(--berry);letter-spacing:-.01em;line-height:1}
+.vals span{color:var(--soft);font-size:15px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.frame{max-width:320px}}
+.me{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:420px}
+.me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;object-position:50% 8%}
+.me figure{margin:0}
+.cap{font-family:"Courier Prime";font-size:13px;color:var(--soft);margin-top:8px}
 
 /* experiencia */
 .tl{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .tl li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3.2fr);gap:10px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
-.tl span{font-family:Syne;font-weight:700;color:var(--berry)}
+.tl span{font-family:"Courier Prime";font-weight:700;color:var(--berry)}
 .tl h3{font-size:clamp(19px,1.8vw,23px);color:var(--ink)}
 .tl p{margin:6px 0 0;max-width:72ch;color:var(--soft)}
 .tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:24px 0 0}
 .tg div{padding:14px 0;border-top:1px solid var(--line)}
-.tg dt{font-size:14px;color:var(--soft)}.tg dd{margin:2px 0 0;font-weight:600}
+.tg dt{font-family:"Courier Prime";font-size:13.5px;color:var(--soft)}.tg dd{margin:2px 0 0;font-weight:600}
 @media(max-width:860px){.tl li{grid-template-columns:1fr;gap:4px}.tg{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.tg{grid-template-columns:1fr}}
 
-/* about */
-.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}
-.ring{position:relative;width:min(100%,420px);aspect-ratio:1;margin:0 auto}
-.ring img{position:absolute;inset:17%;width:66%;height:66%;object-fit:cover;border-radius:50%;background:#f0dde8}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
-.ring text{font:600 15.5px Syne;fill:var(--berry);letter-spacing:.5px}
-.ring .dot{position:absolute;right:8%;top:10%;width:18%;aspect-ratio:1;border-radius:50%;background:var(--lime)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.about h2{font-size:clamp(40px,5.6vw,76px)}
-.about h2 .it{display:block;color:var(--ink);font-size:.62em;margin-top:10px}
-.about p{max-width:52ch}
-.me{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:460px}
-.me img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;object-position:50% 8%}
-.me figure{margin:0}.me figure:nth-child(2) img{object-position:60% 0}
-.cap{font-size:13.5px;color:var(--soft);margin-top:8px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}.ring{max-width:300px}}
+/* hablemos */
+.talk{background:var(--butter);text-align:center;position:relative;overflow:hidden;padding-block:clamp(100px,12vw,180px)}
+.talk .q{font-family:"Courier Prime";color:var(--soft);margin:0 0 26px;position:relative;z-index:1}
+.bigbtn{position:relative;z-index:1;font-family:Syne;font-weight:800;font-size:clamp(44px,9vw,128px);letter-spacing:-.02em;color:var(--ivory);background:var(--berry);border:0;border-radius:999px;padding:.12em .6em .16em;cursor:pointer;box-shadow:0 .09em 0 var(--deep),0 .3em .4em -.15em rgba(59,16,38,.5);transition:transform .2s,box-shadow .2s}
+.bigbtn:hover{transform:translateY(-4px) rotate(-1.5deg)}
+.bigbtn:active{transform:translateY(.06em);box-shadow:0 .03em 0 var(--deep)}
+.bigbtn:focus-visible{outline:4px solid var(--lime);outline-offset:6px}
+.talk .poppy{position:absolute;right:4vw;bottom:0;height:min(90%,520px);width:auto;opacity:.85;pointer-events:none}
+.talk .poppy2{position:absolute;left:3vw;bottom:0;height:min(60%,340px);width:auto;opacity:.35;transform:scaleX(-1);pointer-events:none}
+@media(max-width:700px){.talk .poppy,.talk .poppy2{display:none}}
 
-/* contacto */
-.contact{background:var(--berry);color:var(--ivory);position:relative;overflow:hidden}
-.contact h2{color:var(--ivory);font-size:clamp(64px,14vw,210px);letter-spacing:-.04em;line-height:.9}
-.contact h2 b{font-weight:700}
-.contact .it.sub{font-size:clamp(24px,3vw,40px);color:var(--butter);margin:18px 0 0}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,60px);position:relative;z-index:1}
-.rows .row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(247,242,233,.25);flex-wrap:wrap}
-.rows .row span{opacity:.7;font-size:14.5px}.rows .row b{overflow-wrap:anywhere}
-.rows a{color:var(--ivory)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{min-height:48px;padding:0 22px;border-radius:99px;border:0;font:600 15px "Instrument Sans";cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-.btn.l{background:var(--lime);color:var(--ink)}.btn.o{background:transparent;color:var(--ivory);border:1.5px solid var(--ivory)}
-.btn:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
-.contact .poppy{position:absolute;right:3vw;bottom:0;height:min(80%,620px);opacity:.9;pointer-events:none}
-footer{background:var(--berry);color:rgba(247,242,233,.7);font-size:13.5px;padding:0 max(5vw,16px) 28px}
-footer .wrap{border-top:1px solid rgba(247,242,233,.2);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){.cgrid{grid-template-columns:1fr}.contact .poppy{height:260px;opacity:.25}}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;background:var(--deep);color:var(--ivory);clip-path:circle(0 at var(--ox,50%) var(--oy,50%));transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s;overflow-y:auto;visibility:hidden}
+.ov.open{clip-path:circle(150% at var(--ox,50%) var(--oy,50%));visibility:visible;transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.ov .in{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(80px,8vw,120px) max(5vw,16px) 50px;max-width:1240px;margin:0 auto}
+.ov h2{color:var(--ivory);font-family:"Courier Prime";font-weight:700;text-transform:uppercase;font-size:clamp(30px,4vw,54px);line-height:1.15}
+.ov h2 .hl{font-family:"Courier Prime"}
+.ov .rows{margin-top:30px}
+.ov .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(247,242,233,.2);flex-wrap:wrap}
+.ov .row span{opacity:.7;font-size:14px}.ov .row b{overflow-wrap:anywhere}
+.ov .row a{color:var(--ivory)}
+form{display:grid;gap:12px}
+form label{font-family:"Courier Prime";font-size:13.5px;display:grid;gap:6px}
+input,select,textarea{font:16px "Instrument Sans";color:var(--ivory);background:rgba(247,242,233,.07);border:1px solid rgba(247,242,233,.35);border-radius:14px;padding:12px 16px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+select option{color:#222}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);border-color:transparent}
+.send{min-height:50px;border:0;border-radius:99px;background:var(--lime);color:var(--ink);font:700 16px "Instrument Sans";cursor:pointer;margin-top:6px}
+.btn2{min-height:44px;border-radius:99px;padding:0 18px;border:1.5px solid var(--ivory);background:transparent;color:var(--ivory);font:600 14.5px "Instrument Sans";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.close{position:fixed;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ivory);background:var(--deep);color:var(--ivory);font-size:22px;cursor:pointer;z-index:2}
+.fmsg{font-size:14px;min-height:1.4em;margin:0}
+@media(max-width:860px){.ov .in{grid-template-columns:1fr}}
+footer{background:var(--deep);color:rgba(247,242,233,.75);font-size:13.5px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:"Courier Prime"}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-.js .head h2{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
-.js .head.in h2{clip-path:inset(-10% -5% -25% -5%)}
-@media(prefers-reduced-motion:reduce){.js .rv,.js .head h2,.js .float{opacity:1;transform:none;clip-path:none;transition:none}.ring svg,.caret{animation:none}.type .c{opacity:1}.fan img{transition:none}.loader{display:none}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.spin,.mrow,.hang,.frame .sca,.frame svg,.cur{animation:none}.js .tp .c,.js .tag{opacity:1}.loader{display:none}.ov,.ov.open{transition:none}}
 </style>
 </head>
 <body>
-<div class="prog" id="prog"></div>
 
 <nav aria-label="Secciones">
-  <a class="lg" href="#top">Lusi Córdoba</a>
-  <div class="lk"><a href="#metodo">Método</a><a href="#casos">Casos</a><a href="#ads">Ads y vídeo</a><a href="#lunea">Branding</a><a href="#sobre-mi">Sobre mí</a><a class="cta" href="#contacto">Hablemos</a></div>
+  <a class="lg" href="#top">Lusi</a>
+  <div class="lk"><a href="#que-hago">Qué hago</a><a href="#casos">Casos</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#sobre-mi">Sobre mí</a></div>
+  <button type="button" class="openov">Hablemos</button>
 </nav>
 
 <header class="hero" id="top">
-  <img class="float f1" data-s="0.35" src="img/story-b.jpg" alt="">
-  <img class="float f2" data-s="0.5" src="img/car-1.jpg" alt="">
-  <img class="float f3" data-s="0.25" src="img/brand-cards.jpg" alt="">
-  <img class="float f4" data-s="0.45" src="img/paid-creatina-b.jpg" alt="">
-  <img class="float f5" data-s="0.6" src="img/brand-pattern.jpg" alt="">
-  <img class="float f6" data-s="0.3" src="img/sto-2.jpg" alt="">
-  <div>
-    <h1>Lusi <b>Córdoba</b></h1>
-    <p class="role it">Marketing Specialist</p>
-    <p class="lead">Hago marketing de principio a fin: leo los <b>datos</b>, encuentro la <b>oportunidad</b>, diseño la <b>pieza</b> y la pongo a funcionar.</p>
-    <div class="chips"><span class="chip on">Disponible para nuevas oportunidades</span><span class="chip">Madrid · remoto o híbrido</span></div>
+  <div class="stage" aria-hidden="true">
+    <div class="ringw" id="ringw"><div class="spin">
+      <img style="--i:0" src="img/story-b.jpg" alt=""><img style="--i:1" src="img/car-1.jpg" alt=""><img style="--i:2" src="img/brand-cards.jpg" alt=""><img style="--i:3" src="img/paid-creatina-b.jpg" alt=""><img style="--i:4" src="img/brand-cups.jpg" alt=""><img style="--i:5" src="img/sto-2.jpg" alt=""><img style="--i:6" src="img/paid-omega-a.jpg" alt=""><img style="--i:7" src="img/brand-pattern.jpg" alt=""><img style="--i:8" src="img/story-a.jpg" alt=""><img style="--i:9" src="img/paid-creatina.jpg" alt="">
+    </div></div>
   </div>
-  <span class="scroll-cue">Desliza ↓</span>
+  <div class="stage"><p class="tw" id="tw" aria-live="off"><span>Toda campaña <span class="hl">empieza</span> con una pregunta.</span></p></div>
+  <div class="who"><h1>Lusi Córdoba</h1><p class="it">Marketing Specialist</p></div>
+  <div class="meta"><span>Disponible</span><br>Madrid · remoto o híbrido</div>
 </header>
 
-<section class="band mani" aria-label="Manifiesto">
-  <div class="wrap">
-    <p class="eyebrow">Mi forma de verlo</p>
-    <p class="type" id="type">Toda campaña empieza con una <b>pregunta</b>: ¿qué necesita de verdad quien va a comprar? Yo la respondo con <b>datos</b>, la cuento con <b>diseño</b> y no paro hasta verla <b>funcionando</b>.</p>
-    <div class="sig"><img src="img/lusi.jpg" alt=""><span>Lusi · estrategia, campañas, diseño y analítica</span></div>
-  </div>
+<section class="band mani" id="mani">
+  <p class="label">Lusi en pocas palabras</p>
+  <p class="tp" id="tp">Hago marketing de principio a fin. Leo los datos, encuentro la oportunidad, diseño la pieza y la pongo a funcionar.</p>
+  <span class="tag" style="left:7%;top:20%;--r:-8deg">estrategia</span>
+  <span class="tag l" style="right:9%;top:16%;--r:6deg">datos que deciden</span>
+  <span class="tag p" style="left:10%;bottom:16%;--r:5deg">diseño con criterio</span>
+  <span class="tag" style="right:7%;bottom:20%;--r:-5deg">campañas que se lanzan</span>
 </section>
 
-<section class="band" id="metodo">
-  <div class="wrap">
-    <div class="head rv"><h2>Cómo <b>trabajo</b><span class="it">Cuatro piezas que encajan</span></h2><p style="margin:0;max-width:44ch;color:var(--soft)">Cada cuarto es un paso. Juntos forman el círculo de LUNÉA: un punto de vista completo, no solo una pieza bonita.</p></div>
-    <div class="steps">
-      <article class="step rv"><i class="qq q1"></i><h3><b>Entender</b></h3><p>Escucho a la marca y a quien compra: ventas, comentarios, competencia. Antes de opinar, miro.</p></article>
-      <article class="step rv"><i class="qq q2"></i><h3><b>Planificar</b></h3><p>Objetivo, mensaje, canal y calendario. Decido qué contar antes de abrir Figma.</p></article>
-      <article class="step rv"><i class="qq q3"></i><h3><b>Crear</b></h3><p>Diseño, copy y vídeo con criterio propio. Cada pieza, una sola idea clara.</p></article>
-      <article class="step rv"><i class="qq q4"></i><h3><b>Medir</b></h3><p>Reviso qué funcionó y por qué. Lo que aprendo es la siguiente idea.</p></article>
+<section class="band svc" id="que-hago">
+  <div class="wrap" style="padding:0 max(5vw,16px)"><h2 class="title">Qué <b>hago</b></h2><p class="subt">Lo que pongo sobre la mesa para que una idea se convierta en campaña.</p></div>
+  <div class="line">
+    <svg class="rope" viewBox="0 0 2000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 L2000 4" fill="none" stroke="#3b1026" stroke-width="2" opacity=".55"/></svg>
+    <div class="inner">
+      <div class="hang" style="--drop:34px;--d:-.4s"><div class="cd c1"><small>01</small><h3>Estrategia</h3><p>Objetivos, propuesta comercial, packs y venta cruzada.</p></div></div>
+      <div class="hang" style="--drop:60px;--d:-1.2s"><div class="cd c2"><small>02</small><h3>Paid media</h3><p>Creatividades, copies y campañas en Meta Ads y Google Ads.</p></div></div>
+      <div class="hang" style="--drop:50px;--d:-2s"><div class="cd c3"><small>03</small><h3>Email</h3><p>Newsletters, secuencias y automatizaciones que venden.</p></div></div>
+      <div class="hang" style="--drop:28px;--d:-.8s"><div class="cd c4"><small>04</small><h3>Redes</h3><p>Calendarios, carruseles, stories y copys para cada marca.</p></div></div>
+      <div class="hang" style="--drop:16px;--d:-2.6s"><div class="cd c5"><small>05</small><h3>Vídeo</h3><p>Grabación y edición en CapCut: ads, reels y teasers.</p></div></div>
+      <div class="hang" style="--drop:30px;--d:-1.6s"><div class="cd c1"><small>06</small><h3>Branding</h3><p>Identidades con concepto, como LUNÉA STUDIO.</p></div></div>
+      <div class="hang" style="--drop:46px;--d:-.2s"><div class="cd c2"><small>07</small><h3>Analítica</h3><p>Recompra, cohortes y métricas que se convierten en acciones.</p></div></div>
+      <div class="hang" style="--drop:36px;--d:-3s"><div class="cd c4"><small>08</small><h3>Ecommerce</h3><p>Shopify, TikTok Shop, promociones y códigos.</p></div></div>
     </div>
   </div>
+  <p class="hint">← desliza →</p>
 </section>
 
-<!-- ESTRATEGIA -->
-<section class="band case" id="casos" style="background:var(--paper)">
+<section class="mosaic" aria-label="Proyectos en movimiento">
+  <div class="mrow" style="--t:80s" id="m1">
+    <figure class="tile"><img src="img/brand-cups.jpg" alt=""><figcaption>LUNÉA — Branding</figcaption></figure>
+    <figure class="tile"><img src="img/story-a.jpg" alt=""><figcaption>Grow — Story puzle</figcaption></figure>
+    <figure class="tile"><img src="img/car-1.jpg" alt=""><figcaption>Grow — Carrusel</figcaption></figure>
+    <figure class="tile"><img src="img/brand-palette.jpg" alt=""><figcaption>LUNÉA — Paleta</figcaption></figure>
+    <figure class="tile"><img src="img/paid-creatina-b.jpg" alt=""><figcaption>Grow — Meta Ads</figcaption></figure>
+    <figure class="tile"><img src="img/me-2.jpg" alt=""><figcaption>Evento — Contenido</figcaption></figure>
+    <figure class="tile"><img src="img/brand-cards.jpg" alt=""><figcaption>LUNÉA — Papelería</figcaption></figure>
+  </div>
+  <div class="mrow rev" style="--t:90s" id="m2">
+    <figure class="tile"><img src="img/paid-omega-b.jpg" alt=""><figcaption>Grow — Omega 3+</figcaption></figure>
+    <figure class="tile"><img src="img/brand-pattern.jpg" alt=""><figcaption>LUNÉA — Patrón</figcaption></figure>
+    <figure class="tile"><img src="img/sto-3.jpg" alt=""><figcaption>Grow — Stories BFCM</figcaption></figure>
+    <figure class="tile"><img src="img/story-b.jpg" alt=""><figcaption>Grow — Romper el cristal</figcaption></figure>
+    <figure class="tile"><img src="img/brand-poppy.jpg" alt=""><figcaption>LUNÉA — Amapola</figcaption></figure>
+    <figure class="tile"><img src="img/paid-creatina-c.jpg" alt=""><figcaption>Grow — Creatina</figcaption></figure>
+    <figure class="tile"><img src="img/car-3.jpg" alt=""><figcaption>Grow — Carrusel</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="casos">
   <div class="wrap">
-    <div class="head rv"><h2>Estrategia y <b>datos</b><span class="it">Los números también cuentan historias</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Área</dt><dd>Producto, ecommerce y CRM</dd><dt>Herramientas</dt><dd>Shopify, Excel, Google Analytics</dd></dl></div>
+    <div class="head rv"><h2>Estrategia y <b>email</b><span class="it">Del dato a la bandeja de entrada</span></h2>
+      <dl class="mt"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Herramientas</dt><dd>Shopify, Excel, ActiveCampaign, Klaviyo</dd></dl></div>
     <div class="story rv">
-      <div><h3>El reto</h3><p>La marca pasaba de hablar de deporte a hablar de <b>bienestar, salud y ciencia</b>. Había que conseguir que cada cliente volviera más veces y llenara un poco más la cesta.</p></div>
-      <div><h3>El enfoque</h3><p>Antes de proponer nada, mirar qué hacían ya los clientes: qué repetían y qué compraban juntos. De ahí, <b>packs, promociones y venta cruzada</b> llevados a email, ads y tienda.</p></div>
-      <div><h3>Qué hice yo</h3><p>Análisis de clientes, propuestas comerciales y de packs, estrategias de cross-selling y up-selling y su traslado a campañas.</p></div>
-    </div>
-    <div class="scal">
-      <div class="sc s1 rv"><div><b class="n" data-to="2.26" data-dec="2">2,26</b><span>pedidos por cliente en colágeno</span></div></div>
-      <div class="sc s2 rv"><div><b class="n" data-to="29" data-suf=" %">29 %</b><span>de clientes de Omega 3 también compran colágeno</span></div></div>
-      <div class="sc s3 rv"><div><b class="n" data-to="10" data-suf="×">10×</b><span>más clientes creaban su combinación que compraban el pack</span></div></div>
-    </div>
-    <div class="scnote"><p>El producto con más recompra: candidato natural a campañas de recurrencia.</p><p>Una venta cruzada que ya ocurría sola. Propuse impulsarla.</p><p>El Pack Beauty vendía poco: había que replantearlo.</p></div>
-  </div>
-</section>
-
-<!-- EMAIL -->
-<section class="band case" id="email">
-  <div class="wrap">
-    <div class="head rv"><h2>Email <b>marketing</b><span class="it">Tres emails que se leen como una historia</span></h2>
-      <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Campaña</dt><dd>Pack Equilibrio · 3 envíos</dd><dt>Herramientas</dt><dd>ActiveCampaign, MailerLite, Klaviyo</dd></dl></div>
-    <div class="story rv">
-      <div><h3>El reto</h3><p>Lanzar un pack de dos suplementos, Triple Magnesio y Stay Calm, sin que sonara a “compra dos”. La clave: <b>explicar por qué juntos tienen sentido</b>.</p></div>
-      <div><h3>El enfoque</h3><p>Tres actos: <b>el problema</b> que reconoces, <b>los ingredientes</b> que lo resuelven y <b>la urgencia</b> del último día con regalo. Fotografía cálida y bloques que se leen escaneando.</p></div>
-      <div><h3>Qué hice yo</h3><p>Concepto de la secuencia, copy y asuntos, diseño y maquetación, segmentación del envío y análisis de métricas.</p></div>
+      <div><h3>El reto</h3><p>La marca pasaba de hablar de deporte a hablar de <b>bienestar, salud y ciencia</b>, y había que conseguir que cada cliente volviera más y llenara más la cesta.</p></div>
+      <div><h3>El enfoque</h3><p>Mirar qué compraban ya juntos los clientes y convertirlo en <b>packs</b>. El Pack Equilibrio se contó en tres emails: el problema, los ingredientes y la urgencia.</p></div>
+      <div><h3>Qué hice yo</h3><p>Análisis de clientes, propuesta de packs, concepto de la secuencia, copy y asuntos, diseño, segmentación y automatizaciones.</p></div>
     </div>
     <div class="emails rv">
       <article class="mail"><header><b>El problema</b><span>Email 1</span></header><div class="screen" tabindex="0" aria-label="Email 1, desplázate para verlo entero"><img src="img/email-3.jpg" width="700" height="2637" alt="Email ‘A veces el cuerpo necesita recuperar’" loading="lazy"></div><p>Conecta con una sensación, no con un producto.</p></article>
       <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header><div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email ‘Cada ingrediente está ahí por algo’" loading="lazy"></div><p>Explica el porqué de cada fórmula.</p></article>
       <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header><div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email ‘¡Hoy termina!’" loading="lazy"></div><p>Último día y regalo como empujón.</p></article>
     </div>
-    <div class="flows rv"><span><b>Automatizaciones:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Flujo Beauty</span><span>Reactivación a 90 días</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
+    <div class="flows rv"><span><b>Flujos:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Flujo Beauty</span><span>Reactivación a 90 días</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
   </div>
 </section>
 
-<!-- ADS: horizontal -->
-<section class="case" id="ads" style="border-top:1px solid var(--line)">
-  <div class="band" style="padding-bottom:0">
-    <div class="wrap">
-      <div class="head rv"><h2>Paid media y <b>vídeo</b><span class="it">Ideas que paran el scroll</span></h2>
-        <dl class="meta"><dt>Marca</dt><dd>Grow Nutrition</dd><dt>Canal</dt><dd>Meta Ads y apoyo en Google Ads</dd><dt>Edición</dt><dd>CapCut</dd></dl></div>
-      <div class="story rv" style="margin-bottom:0">
-        <div><h3>El reto</h3><p>En un feed lleno de botes que se parecen, el anuncio tiene <b>un segundo</b> para hacerse entender y otro para convencer.</p></div>
-        <div><h3>El enfoque</h3><p>Un recurso visual por anuncio: comparativa, problema y solución, síntomas tachados y, para el regalo, <b>formatos que piden jugar</b>.</p></div>
-        <div><h3>Qué hice yo</h3><p>Conceptos, copies, diseño, edición en CapCut y seguimiento en Meta Ads: segmentación, audiencias similares, frecuencia y remarketing.</p></div>
-      </div>
-    </div>
-  </div>
+<section id="ads">
   <div class="hs" id="hs">
     <div class="pin">
-      <div class="intro"><div><h3>Desliza: la campaña <b>en movimiento</b></h3><p>Creatividades estáticas, stories interactivas y vídeos editados en CapCut.</p></div></div>
+      <div class="intro"><p class="label">Paid media y vídeo · Grow Nutrition</p><h3>Ideas que <b>paran el scroll</b></h3><p>Sigue bajando y la galería avanza sola: creatividades, stories interactivas y vídeos editados en CapCut.</p></div>
       <div class="track" id="track">
         <div class="card note"><h4>El pastillero, convertido en juego</h4><p>Un objeto naranja que nadie esperaba en un anuncio de suplementos.</p><p><b>Resuelve el puzle</b> y <b>Romper el cristal en caso de…</b> necesitar un extra de bienestar.</p></div>
         <figure class="card big"><div class="pair"><img src="img/story-a.jpg" alt="Story ‘Resuelve el puzle’"><img src="img/story-b.jpg" alt="Story ‘Romper el cristal en caso de’"></div><figcaption>Stories interactivas del pastillero</figcaption></figure>
         <figure class="card"><video src="img/bf-staycalm.mp4" poster="img/bf-staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Stay Calm Black Friday"></video><figcaption>Stay Calm · Ad BF · 15 s</figcaption></figure>
         <figure class="card"><img src="img/paid-creatina.jpg" alt="Anuncio creatina comparativa" loading="lazy"><figcaption>Creatina · comparativa</figcaption></figure>
-        <figure class="card"><img src="img/paid-creatina-b.jpg" alt="Anuncio creatina una toma cada día" loading="lazy"><figcaption>Creatina · una toma cada día</figcaption></figure>
         <figure class="card"><video src="img/bf-omega.mp4" poster="img/bf-omega-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Omega 3 Black Friday"></video><figcaption>Omega 3+ · Ad BF · 15 s</figcaption></figure>
-        <figure class="card"><img src="img/paid-omega-a.jpg" alt="Anuncio Omega 3 síntomas tachados" loading="lazy"><figcaption>Omega 3+ · síntomas tachados</figcaption></figure>
         <figure class="card"><img src="img/paid-calm-story.jpg" alt="Anuncio Stay Calm problema y solución" loading="lazy"><figcaption>Stay Calm · problema y solución</figcaption></figure>
         <figure class="card"><video src="img/staycalm.mp4" poster="img/staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo 360 Stay Calm"></video><figcaption>Stay Calm · 360 de producto</figcaption></figure>
+        <figure class="card"><img src="img/paid-omega-a.jpg" alt="Anuncio Omega 3 síntomas tachados" loading="lazy"><figcaption>Omega 3+ · síntomas tachados</figcaption></figure>
+        <figure class="card"><video src="img/hydra.mp4" poster="img/hydra-poster.jpg" playsinline preload="none" controls aria-label="Teaser Hydra+"></video><figcaption>Hydra+ · teaser (con sonido)</figcaption></figure>
         <figure class="card"><img src="img/paid-creatina-c.jpg" alt="Anuncio creatina formato sobre" loading="lazy"><figcaption>Creatina · formato sobre</figcaption></figure>
-        <figure class="card"><video src="img/hydra.mp4" poster="img/hydra-poster.jpg" muted loop playsinline preload="none" controls aria-label="Teaser Hydra+"></video><figcaption>Hydra+ · teaser · 31 s (con sonido)</figcaption></figure>
-        <figure class="card"><img src="img/paid-omega-b.jpg" alt="Anuncio Omega 3 bote abierto" loading="lazy"><figcaption>Omega 3+ · bote abierto</figcaption></figure>
       </div>
       <div class="bar"><i></i></div>
     </div>
   </div>
 </section>
 
-<!-- REDES -->
-<section class="band case" id="redes" style="background:var(--paper)">
+<section class="band" id="redes" style="background:var(--paper)">
   <div class="wrap">
-    <div class="head rv"><h2>Redes <b>sociales</b><span class="it">Enseñar primero, vender después</span></h2>
-      <dl class="meta"><dt>Marcas</dt><dd>Grow Nutrition y clientes de agencia</dd><dt>Formato</dt><dd>Carrusel de 6 slides y 4 stories</dd></dl></div>
-    <div class="story rv">
-      <div><h3>El reto</h3><p>Hablar de proteína <b>sin perder a nadie por el camino</b> y, en Black Friday, enseñar cuatro packs sin que las stories parecieran un catálogo.</p></div>
-      <div><h3>El enfoque</h3><p>Una pregunta por slide y una idea clave resaltada. En stories, <b>una necesidad por pantalla</b> con la misma estructura para comparar de un vistazo.</p></div>
-      <div><h3>Qué hice yo</h3><p>Planificación, guion visual y diseño. En agencia llevé a la vez Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa.</p></div>
+    <h2 class="title rv">Redes <b>sociales</b></h2>
+    <p class="subt rv">Publicaciones y stories pensadas para que cada marca hable a su manera. Toca una pila para pasar.</p>
+    <div class="decks">
+      <div class="deck rv"><button class="pile" type="button" aria-label="Carrusel de proteína, pasar slide"><img src="img/car-1.jpg" alt="Slide 1"><img src="img/car-2.jpg" alt="Slide 2"><img src="img/car-3.jpg" alt="Slide 3"><img src="img/car-4.jpg" alt="Slide 4"><img src="img/car-5.jpg" alt="Slide 5"><img src="img/car-6.jpg" alt="Slide 6"></button><p><b>Grow — Carrusel proteína</b><small class="ct">1/6</small></p></div>
+      <div class="deck rv"><button class="pile tall" type="button" aria-label="Stories BFCM, pasar story"><img src="img/sto-1.jpg" alt="Story piel"><img src="img/sto-2.jpg" alt="Story calma"><img src="img/sto-3.jpg" alt="Story defensas"><img src="img/sto-4.jpg" alt="Story músculo"></button><p><b>Grow — Stories BFCM</b><small class="ct">1/4</small></p></div>
+      <div class="deck rv"><button class="pile tall" type="button" aria-label="Anuncios, pasar pieza"><img src="img/paid-creatina-b.jpg" alt="Creatina una toma cada día"><img src="img/paid-omega-b.jpg" alt="Omega 3 bote abierto"><img src="img/paid-creatina.jpg" alt="Creatina comparativa"><img src="img/paid-calm-story.jpg" alt="Stay Calm"></button><p><b>Grow — Meta Ads</b><small class="ct">1/4</small></p></div>
+      <div class="deck rv"><button class="pile" type="button" aria-label="LUNÉA, pasar pieza"><img src="img/brand-pattern.jpg" alt="Patrón LUNÉA"><img src="img/brand-cards.jpg" alt="Tarjetas"><img src="img/brand-palette.jpg" alt="Paleta"><img src="img/brand-poppy.jpg" alt="Amapola"></button><p><b>LUNÉA — Lanzamiento</b><small class="ct">1/4</small></p></div>
     </div>
-    <div class="fan" id="fan">
-      <img style="--k:-2.5" src="img/car-1.jpg" alt="Slide 1 del carrusel de proteína"><img style="--k:-1.5" src="img/car-2.jpg" alt="Slide 2"><img style="--k:-.5" src="img/car-3.jpg" alt="Slide 3"><img style="--k:.5" src="img/car-4.jpg" alt="Slide 4"><img style="--k:1.5" src="img/car-5.jpg" alt="Slide 5"><img style="--k:2.5" src="img/car-6.jpg" alt="Slide 6">
-    </div>
-    <p class="fanlabel">¿Cómo saber si una proteína es de calidad? · carrusel de 6 slides</p>
-    <div class="stories rv">
-      <img src="img/sto-1.jpg" alt="Story pack piel" loading="lazy"><img src="img/sto-2.jpg" alt="Story pack calma" loading="lazy"><img src="img/sto-3.jpg" alt="Story pack defensas" loading="lazy"><img src="img/sto-4.jpg" alt="Story pack músculo" loading="lazy">
-    </div>
-    <p class="fanlabel" style="margin-top:30px">Stories de packs Black Friday: una necesidad por pantalla</p>
+    <p class="hint" style="margin-top:34px">En agencia también llevé Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa.</p>
   </div>
 </section>
 
-<!-- LUNÉA -->
-<section class="band case" id="lunea">
+<section class="band datos" id="datos">
+  <div class="wrap">
+    <h2 class="title rv">Lo que dicen <b>los datos</b></h2>
+    <p class="subt rv">Mis testimonios favoritos: hallazgos que se convirtieron en acciones comerciales.</p>
+    <div class="scal">
+      <div class="sc s1 rv" style="--r:-6deg"><div><b class="n" data-to="2.26" data-dec="2">2,26</b><span>pedidos por cliente en colágeno: el que más se repite</span><i>Grow · recompra</i></div></div>
+      <div class="sc s2 rv" style="--r:4deg"><div><b class="n" data-to="29" data-suf=" %">29 %</b><span>de clientes de Omega 3 también compran colágeno</span><i>Grow · venta cruzada</i></div></div>
+      <div class="sc s3 rv" style="--r:-3deg"><div><b class="n" data-to="10" data-suf="×">10×</b><span>más clientes creaban su combinación que compraban el pack</span><i>Grow · Pack Beauty</i></div></div>
+      <div class="sc s4 rv" style="--r:7deg"><div><b class="n" style="font-size:clamp(30px,3vw,42px)">¿Y si…?</b><span>La pregunta con la que empieza cada propuesta</span><i>Lusi · método</i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lunea">
   <div class="wrap">
     <div class="head rv"><h2>LUNÉA <b>STUDIO</b><span class="it">Una identidad que mira desde otro ángulo</span></h2>
-      <dl class="meta"><dt>Proyecto</dt><dd>Marca propia: branding y dirección creativa</dd><dt>Entregable</dt><dd>Brand Book en Figma</dd></dl></div>
+      <dl class="mt"><dt>Proyecto</dt><dd>Marca propia: branding y dirección creativa</dd><dt>Entregable</dt><dd>Brand Book en Figma</dd></dl></div>
     <div class="story rv">
       <div><h3>El reto</h3><p>Dar identidad a un estudio pequeño que no quería parecer otra agencia más: <b>cuidado, con criterio y con carácter</b>.</p></div>
-      <div><h3>El enfoque</h3><p>Del manifiesto “Diseñar desde otro punto de vista” a un sistema: logotipo de trazos que se curvan, isotipo “LL”, arcos, manchas orgánicas y una amapola de línea.</p></div>
-      <div><h3>Qué hice yo</h3><p>Todo: naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, aplicaciones, servicios y CRM en Notion.</p></div>
+      <div><h3>El enfoque</h3><p>Del manifiesto “Diseñar desde otro punto de vista” a un sistema: logotipo de trazos que se curvan, isotipo “LL”, arcos, manchas y una amapola de línea.</p></div>
+      <div><h3>Qué hice yo</h3><p>Naming y concepto, personalidad, logotipo en cinco versiones, paleta, tipografía, aplicaciones, servicios y CRM en Notion.</p></div>
     </div>
     <div class="logos rv"><img src="img/brand-logos.jpg" width="1600" height="431" alt="Logotipo LUNÉA STUDIO en cuatro combinaciones de color" loading="lazy"></div>
     <div class="bento">
@@ -398,23 +414,33 @@ footer .wrap{border-top:1px solid rgba(247,242,233,.2);padding-top:18px;display:
   </div>
 </section>
 
-<!-- VALORES -->
-<section class="band" style="background:var(--paper);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <p class="eyebrow">Lo que me mueve</p>
-    <ul class="vals" id="vals">
-      <li><b>Curiosidad</b><span>Preguntar el porqué antes de diseñar el cómo.</span></li>
-      <li><b>Criterio</b><span>Cada decisión visual tiene una intención detrás.</span></li>
-      <li><b>Orden</b><span>Proyectos, clientes y calendario bajo control, con mi propio sistema en Notion.</span></li>
-      <li><b>Evolución</b><span>Medir, aprender y volver a probar.</span></li>
-    </ul>
+<section class="band about" id="sobre-mi" style="background:var(--paper);border-top:1px solid var(--line)">
+  <div class="wrap about-grid">
+    <div class="frame rv">
+      <i class="sca" aria-hidden="true"></i>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100 100m-93 0a93 93 0 1 1 186 0a93 93 0 1 1-186 0"/></defs><text><textPath href="#cp">ESTRATEGIA · CAMPAÑAS · DISEÑO · ANALÍTICA · EMAIL · VÍDEO · REDES ·</textPath></text></svg>
+      <img src="img/lusi.jpg" alt="Retrato de Lusi Córdoba sonriendo">
+    </div>
+    <div class="rv">
+      <p class="label">Sobre mí</p>
+      <h2>Hola, soy <b>Lusi</b></h2>
+      <p>Estudié Marketing, pasé siete años trabajando cara a cara con clientes y después di el salto a una agencia y a una marca. Esa mezcla me dejó una costumbre: antes de diseñar nada, pregunto <b>qué necesita de verdad quien va a comprar</b>.</p>
+      <p>Lo que me hace distinta es que no me quedo en la idea: miro los datos, propongo, diseño la pieza y <b>la lanzo yo misma</b>. En paralelo cuido LUNÉA STUDIO, mi estudio para pequeños negocios.</p>
+      <ul class="vals">
+        <li><div><b>Curiosidad</b><br><span>Preguntar el porqué antes de diseñar el cómo.</span></div></li>
+        <li><div><b>Criterio</b><br><span>Cada decisión visual tiene una intención.</span></div></li>
+        <li><div><b>Orden</b><br><span>Proyectos y clientes bajo control con mi sistema en Notion.</span></div></li>
+        <li><div><b>Evolución</b><br><span>Medir, aprender y volver a probar.</span></div></li>
+      </ul>
+      <div class="me"><figure><img src="img/me-1.jpg" alt="Lusi grabando con el móvil en un evento" loading="lazy"></figure><figure><img src="img/me-2.jpg" alt="Lusi grabando a una ponente" loading="lazy"></figure></div>
+      <p class="cap">Grabando contenido en un evento. También salgo del Figma.</p>
+    </div>
   </div>
 </section>
 
-<!-- EXPERIENCIA -->
 <section class="band" id="experiencia">
   <div class="wrap">
-    <div class="head rv"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch;color:var(--soft)">Combino una visión <b>analítica</b> y orientada a resultados con <b>sensibilidad creativa</b>.</p></div>
+    <div class="head rv"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch;color:var(--soft)">Visión <b>analítica</b> y orientada a resultados, con <b>sensibilidad creativa</b>.</p></div>
     <ol class="tl rv">
       <li><span>Actualidad</span><div><h3>Marketing Specialist · Grow Nutrition</h3><p>Grupo Vikikos. Reposicionamiento, estrategia de producto y packs, email y automatización, paid media, contenido y vídeo, análisis de clientes, Shopify y TikTok Shop.</p></div></li>
       <li><span>2025 – 2026</span><div><h3>Marketing digital · SMH Marketing &amp; Lambda</h3><p>Agencia, de prácticas a equipo. Redes de varios clientes, creatividades y copies para Meta Ads, apoyo en Google Ads, WordPress, SEO, leads y la Semana de la Innovación de la Universidad Francisco de Vitoria.</p></div></li>
@@ -433,99 +459,109 @@ footer .wrap{border-top:1px solid rgba(247,242,233,.2);padding-top:18px;display:
   </div>
 </section>
 
-<!-- SOBRE MÍ -->
-<section class="band about" id="sobre-mi" style="background:var(--paper);border-top:1px solid var(--line)">
-  <div class="wrap about-grid">
-    <div class="ring rv">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><text><textPath href="#cp">estrategia · campañas · diseño · analítica · datos · email · vídeo · </textPath></text></svg>
-      <img src="img/lusi.jpg" alt="Retrato de Lusi Córdoba sonriendo">
-      <i class="dot"></i>
-    </div>
-    <div class="rv">
-      <h2>Hola, soy <b>Lusi</b>.<span class="it">Pienso como estratega, trabajo como diseñadora.</span></h2>
-      <p>Estudié Marketing, pasé siete años trabajando cara a cara con clientes y después di el salto a una agencia y a una marca. Esa mezcla me dejó una costumbre: antes de diseñar nada, pregunto <b>qué necesita de verdad quien va a comprar</b>.</p>
-      <p>Lo que me hace distinta es que no me quedo en la idea. Miro los datos, propongo, diseño la pieza y <b>la lanzo yo misma</b>. Y en paralelo cuido LUNÉA STUDIO, mi estudio para pequeños negocios.</p>
-      <div class="me"><figure><img src="img/me-1.jpg" alt="Lusi grabando con el móvil en un evento" loading="lazy"></figure><figure><img src="img/me-2.jpg" alt="Lusi grabando a una ponente" loading="lazy"></figure></div>
-      <p class="cap">Grabando contenido en un evento de Grow Nutrition. También salgo del Figma.</p>
-    </div>
-  </div>
+<section class="band talk" id="contacto">
+  <img class="poppy" src="img/poppy-berry.png" alt="" aria-hidden="true">
+  <img class="poppy2" src="img/poppy-berry.png" alt="" aria-hidden="true">
+  <p class="q">¿Tienes una oferta, un proyecto o una idea?</p>
+  <button class="bigbtn openov" type="button">HABLEMOS</button>
+  <p class="q" style="margin:30px 0 0">Madrid · remoto o híbrido</p>
 </section>
+<footer><div class="wrap"><span>© 2026 Lusi Córdoba · LUNÉA STUDIO</span><a href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener">Portfolio en PDF</a></div></footer>
 
-<!-- CONTACTO -->
-<section class="band contact" id="contacto">
-  <img class="poppy" src="img/poppy-line.png" alt="" aria-hidden="true">
-  <div class="wrap">
-    <h2><b>Hablemos.</b></h2>
-    <p class="it sub">Si tienes una oferta, un proyecto o una idea, escríbeme. Respondo rápido.</p>
-    <div class="cgrid">
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" aria-hidden="true">
+  <button class="close" type="button" id="close" aria-label="Cerrar">×</button>
+  <div class="in">
+    <div>
+      <h2 id="ovt">Toda gran campaña <span class="hl">empezó</span> con una charla.</h2>
       <div class="rows">
         <div class="row"><span>Email</span><b id="mail">cplm.8.com@gmail.com</b></div>
         <div class="row"><span>Teléfono</span><b><a href="tel:+34661354924" style="text-decoration:none">661 354 924</a></b></div>
         <div class="row"><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/luisa-mar%C3%ADa-c%C3%B3rdoba-pozo-687a7a196/" rel="noopener">Luisa María Córdoba Pozo</a></b></div>
         <div class="row"><span>Ubicación</span><b>Madrid · remoto o híbrido</b></div>
-        <div class="btns"><button class="btn l" type="button" id="copy">Copiar email</button><a class="btn o" href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
       </div>
+      <div class="btns"><button class="btn2" type="button" id="copy">Copiar email</button><a class="btn2" href="Lusi-Cordoba-Portfolio.pdf" target="_blank" rel="noopener">Descargar PDF</a></div>
     </div>
+    <form id="f" novalidate>
+      <label>Tu nombre<input id="fn" name="n" autocomplete="name" required></label>
+      <label>Tu email<input id="fe" name="e" type="email" autocomplete="email" required></label>
+      <label>Empresa o proyecto<input id="fc" name="c" autocomplete="organization"></label>
+      <label>¿Qué necesitas?<select id="ft" name="t"><option>Una oferta de trabajo</option><option>Un proyecto con LUNÉA</option><option>Otra cosa</option></select></label>
+      <label>Cuéntame<textarea id="fm" name="m"></textarea></label>
+      <button class="send" type="submit">Enviar →</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
   </div>
-</section>
-<footer><div class="wrap"><span>© 2026 Lusi Córdoba · LUNÉA STUDIO</span><span>Hecho con criterio, café y muchos datos</span></div></footer>
+</div>
 
 <script>
 {
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero=document.querySelector('.hero');
-  // loader
-  let seen=false;try{seen=sessionStorage.getItem('lc-intro')==='1'}catch(e){}
+  let seen=false;try{seen=sessionStorage.getItem('lc-intro2')==='1'}catch(e){}
   if(!red&&!seen){
     const L=document.createElement('div');L.className='loader';L.setAttribute('aria-hidden','true');
-    L.innerHTML='<svg viewBox="0 0 520 260"><text x="50%" y="200" text-anchor="middle">Lusi</text></svg><small>Portfolio · 2026</small>';
+    L.innerHTML='<svg viewBox="0 0 520 260"><text x="50%" y="200" text-anchor="middle">Lusi</text></svg>';
     document.body.appendChild(L);
-    setTimeout(()=>{L.classList.add('out');hero.classList.add('go')},2300);
-    setTimeout(()=>L.remove(),3400);
-    try{sessionStorage.setItem('lc-intro','1')}catch(e){}
-  }else hero.classList.add('go');
-  // floats parallax
-  const fl=[...document.querySelectorAll('.float')];let mx=0,my=0;
-  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+    setTimeout(()=>L.classList.add('out'),2300);setTimeout(()=>L.remove(),3400);
+    try{sessionStorage.setItem('lc-intro2','1')}catch(e){}
+  }
+  // duplicate marquee rows for a seamless loop
+  ['m1','m2'].forEach(id=>{const r=document.getElementById(id);[...r.children].forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');r.appendChild(k)})});
+  // hero typewriter loop
+  const tw=document.getElementById('tw');
+  const P=[[['Toda campaña ',0],['empieza',1],[' con una pregunta.',0]],[['Una pregunta ',0],['que',1],[' se responde con datos.',0]],[['Los datos ',0],['se convierten',1],[' en ideas.',0]],[['Y las ideas, ',0],['en campañas',1],[' que funcionan.',0]]];
+  if(!red){
+    let pi=0;
+    const render=(segs,n)=>{const box=document.createElement('span');let left=n;segs.forEach(([t,h])=>{if(left<=0)return;const s=t.slice(0,left);left-=t.length;const el=document.createElement('span');if(h)el.className='hl';el.textContent=s;box.appendChild(el)});const c=document.createElement('span');c.className='cur';box.appendChild(c);tw.replaceChildren(box)};
+    const total=segs=>segs.reduce((a,[t])=>a+t.length,0);
+    const run=()=>{const segs=P[pi];const T=total(segs);let n=0;const ty=setInterval(()=>{render(segs,++n);if(n>=T){clearInterval(ty);setTimeout(()=>{const de=setInterval(()=>{render(segs,--n);if(n<=0){clearInterval(de);pi=(pi+1)%P.length;setTimeout(run,250)}},22)},2400)}},55)};
+    setTimeout(()=>{render(P[0],0);run()},seen?300:2500);
+  }
   // reveal
   const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-  document.querySelectorAll('.rv,.head,.fan').forEach(el=>io.observe(el));
-  // typewriter
-  const T=document.getElementById('type');const chars=[];
-  if(!red){
-    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;chars.push(s);f.appendChild(s)});c.replaceWith(f)}else walk(c)})};
-    walk(T);const caret=document.createElement('span');caret.className='caret';T.appendChild(caret);
-    const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();let i=0;const t=setInterval(()=>{if(i>=chars.length){clearInterval(t);return}chars[i].classList.add('on');chars[i].after(caret);i++},28)}},{threshold:.5});
-    tio.observe(T);
-  }
+  document.querySelectorAll('.rv,#mani').forEach(el=>io.observe(el));
+  // manifesto typewriter
+  const tp=document.getElementById('tp');const chars=[];
+  [...tp.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;chars.push(s);f.appendChild(s)});c.replaceWith(f)}});
+  if(red)chars.forEach(c=>c.classList.add('on'));
+  else{const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();let i=0;const t=setInterval(()=>{if(i>=chars.length){clearInterval(t);return}chars[i++].classList.add('on')},30)}},{threshold:.5});tio.observe(tp)}
   // count up
   const fmt=(v,d)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
   const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||red)return;cio.unobserve(x.target);const b=x.target,to=+b.dataset.to,d=+(b.dataset.dec||0),suf=b.dataset.suf||'';const t0=performance.now();const tk=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}),{threshold:.6});
   document.querySelectorAll('[data-to]').forEach(b=>cio.observe(b));
+  // decks
+  document.querySelectorAll('.pile').forEach(p=>{
+    const imgs=[...p.querySelectorAll('img')];const ct=p.parentElement.querySelector('.ct');let idx=0;
+    const lay=()=>imgs.forEach((im,i)=>{im.style.zIndex=imgs.length-i;im.style.transform=i===0?'none':'translate('+(i*7)+'px,'+(i*-7)+'px) rotate('+((i%2?1:-1)*i*2.2)+'deg)';im.style.opacity=i>3?0:1});
+    lay();
+    p.addEventListener('click',()=>{const top=imgs[0];top.style.transform='translate(-60%,-14%) rotate(-18deg)';top.style.opacity=0;setTimeout(()=>{imgs.push(imgs.shift());idx=(idx+1)%imgs.length;ct.textContent=(idx+1)+'/'+imgs.length;lay()},red?0:320)});
+  });
   // horizontal pin
   const hs=document.getElementById('hs'),track=document.getElementById('track'),bar=hs.querySelector('.bar');
   const wide=matchMedia('(min-width: 761px)');
   const size=()=>{if(!wide.matches){hs.style.removeProperty('--h');return}const extra=track.scrollWidth-innerWidth;hs.style.setProperty('--h',(innerHeight+Math.max(0,extra))+'px')};
-  size();addEventListener('resize',size);
-  // videos play when visible
-  const vs=document.querySelectorAll('.track video');
-  const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting&&!red&&v.muted){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.5});
-  vs.forEach(v=>vo.observe(v));
-  // values light up
-  const vals=[...document.querySelectorAll('#vals li')];
-  // loop
-  const prog=document.getElementById('prog');
-  const frame=()=>{
-    const h=document.documentElement,y=h.scrollTop;
-    prog.style.setProperty('--p',(y/((h.scrollHeight-h.clientHeight)||1)).toFixed(4));
-    if(!red&&y<innerHeight*1.2)fl.forEach(f=>{const s=+f.dataset.s;f.style.setProperty('--x',(mx*s*60).toFixed(1)+'px');f.style.setProperty('--y',(-y*s+my*s*60).toFixed(1)+'px')});
-    if(wide.matches){const r=hs.getBoundingClientRect();const tot=hs.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/(tot||1)));const extra=Math.max(0,track.scrollWidth-innerWidth);track.style.transform='translate3d('+(-p*extra).toFixed(1)+'px,0,0)';bar.style.setProperty('--hp',p.toFixed(3))}
-    const mid=innerHeight*.55;vals.forEach(li=>{const r=li.getBoundingClientRect();li.classList.toggle('lit',r.top<mid&&r.bottom>mid)});
+  size();addEventListener('resize',size);addEventListener('load',size);
+  const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting&&!red&&v.muted){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.5});
+  document.querySelectorAll('.track video').forEach(v=>vo.observe(v));
+  const ringw=document.getElementById('ringw');
+  const frame=()=>{const y=scrollY;if(y<innerHeight*1.2)ringw.style.setProperty('--ry',(-y*.35).toFixed(1)+'px');
+    if(wide.matches){const r=hs.getBoundingClientRect();const tot=hs.offsetHeight-innerHeight;const pr=Math.min(1,Math.max(0,-r.top/(tot||1)));const extra=Math.max(0,track.scrollWidth-innerWidth);track.style.transform='translate3d('+(-pr*extra).toFixed(1)+'px,0,0)';bar.style.setProperty('--hp',pr.toFixed(3))}
     requestAnimationFrame(frame)};
   requestAnimationFrame(frame);
-  // copy
+  // overlay
+  const ov=document.getElementById('ov');let last=null;
+  const open=e=>{last=e.currentTarget;const r=last.getBoundingClientRect();ov.style.setProperty('--ox',(r.left+r.width/2)+'px');ov.style.setProperty('--oy',(r.top+r.height/2)+'px');ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('fn').focus({preventScroll:true}),red?0:700)};
+  const close=()=>{ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()};
+  document.querySelectorAll('.openov').forEach(b=>b.addEventListener('click',open));
+  document.getElementById('close').addEventListener('click',close);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))close()});
+  const mail=document.getElementById('mail').textContent.trim();
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const g=id=>document.getElementById(id).value.trim();const msg=document.getElementById('fmsg');
+    if(!g('fn')||!g('fe')){msg.textContent='Déjame al menos tu nombre y tu email.';return}
+    const body='Hola Lusi,\n\n'+g('fm')+'\n\n'+g('fn')+(g('fc')?' · '+g('fc'):'')+'\n'+g('fe');
+    location.href='mailto:'+mail+'?subject='+encodeURIComponent(g('ft')+' · '+g('fn'))+'&body='+encodeURIComponent(body);
+    msg.textContent='Se abrirá tu programa de correo. Si no se abre, escríbeme a '+mail+'.'});
   const btn=document.getElementById('copy');
-  btn.addEventListener('click',async()=>{const m=document.getElementById('mail').textContent.trim();try{await navigator.clipboard.writeText(m);btn.textContent='Email copiado'}catch(e){btn.textContent=m}setTimeout(()=>btn.textContent='Copiar email',2200)});
+  btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);btn.textContent='Email copiado'}catch(e){btn.textContent=mail}setTimeout(()=>btn.textContent='Copiar email',2200)});
 }
 </script>
 </body>
