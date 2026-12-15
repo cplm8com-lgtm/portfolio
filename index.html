@@ -394,7 +394,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
       <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header><div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email ‘Cada ingrediente está ahí por algo’" loading="lazy"></div><p>Explica el porqué de cada fórmula.</p></article>
       <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header><div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email ‘¡Hoy termina!’" loading="lazy"></div><p>Último día y regalo como empujón.</p></article>
     </div>
-    <div class="flows rv"><span><b>Flujos:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Flujo Beauty</span><span>Reactivación a 90 días</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
+    <div class="flows rv"><span><b>Flujos:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Venta cruzada</span><span>Reactivación</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
   </div>
 </section>
 
@@ -435,12 +435,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
 
 <section class="band datos" id="datos">
   <div class="wrap">
-    <h2 class="title rv">Lo que dicen <b>los datos</b></h2>
-    <p class="subt rv">Mis testimonios favoritos: hallazgos que se convirtieron en acciones comerciales.</p>
+    <h2 class="title rv">Impacto en <b>negocio</b></h2>
+    <p class="subt rv">Mis testimonios favoritos: lo que pasa cuando los datos se convierten en propuestas comerciales.</p>
     <div class="scal">
-      <div class="sc s1 rv" style="--r:-6deg"><div><b class="n" data-to="2.26" data-dec="2">2,26</b><span>pedidos por cliente en colágeno: el que más se repite</span><i>Grow · recompra</i></div></div>
-      <div class="sc s2 rv" style="--r:4deg"><div><b class="n" data-to="29" data-suf=" %">29 %</b><span>de clientes de Omega 3 también compran colágeno</span><i>Grow · venta cruzada</i></div></div>
-      <div class="sc s3 rv" style="--r:-3deg"><div><b class="n" data-to="10" data-suf="×">10×</b><span>más clientes creaban su combinación que compraban el pack</span><i>Grow · Pack Beauty</i></div></div>
+      <div class="sc s1 rv" style="--r:-6deg"><div><b class="n" data-to="4" data-suf="×">4×</b><span>más venta cruzada con la nueva estrategia de packs</span><i>Estrategia comercial</i></div></div>
+      <div class="sc s2 rv" style="--r:4deg"><div><b class="n" data-to="228" data-pre="+">+228</b><span>clientes han comprado los packs que propuse</span><i>Lanzamiento</i></div></div>
+      <div class="sc s3 rv" style="--r:-3deg"><div><b class="n">360º</b><span>del dato a la campaña: análisis, propuesta, creatividad y medición</span><i>Visión completa</i></div></div>
       <div class="sc s4 rv" style="--r:7deg"><div><b class="n" style="font-size:clamp(30px,3vw,42px)">¿Y si…?</b><span>La pregunta con la que empieza cada propuesta</span><i>Lusi · método</i></div></div>
     </div>
   </div>
@@ -614,7 +614,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   else{const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();let i=0;const t=setInterval(()=>{if(i>=chars.length){clearInterval(t);return}chars[i++].classList.add('on')},30)}},{threshold:.5});tio.observe(tp)}
   // count up
   const fmt=(v,d)=>v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||red)return;cio.unobserve(x.target);const b=x.target,to=+b.dataset.to,d=+(b.dataset.dec||0),suf=b.dataset.suf||'';const t0=performance.now();const tk=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}),{threshold:.6});
+  const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting||red)return;cio.unobserve(x.target);const b=x.target,to=+b.dataset.to,d=+(b.dataset.dec||0),suf=b.dataset.suf||'',pre=b.dataset.pre||'';const t0=performance.now();const tk=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}),{threshold:.6});
   document.querySelectorAll('[data-to]').forEach(b=>cio.observe(b));
   // decks
   document.querySelectorAll('.pile').forEach(p=>{
