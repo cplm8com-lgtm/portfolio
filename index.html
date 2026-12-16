@@ -155,6 +155,28 @@ nav button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .hs .bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--hp,0) * 100%);background:var(--berry)}
 @media(max-width:760px){.hs{height:auto}.hs .pin{position:static;height:auto;padding:60px 0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;transform:none!important}.card{scroll-snap-align:start;width:62vw}.card.big{width:86vw}.card.note{width:76vw}.hs .bar{display:none}}
 
+
+/* aporta */
+.aporta{background:var(--paper);border-top:1px solid var(--line)}
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(32px,4vw,52px)}
+.ap{background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.ap:nth-child(2){background:var(--lav)}.ap:nth-child(4){background:var(--butter)}
+.ap small{font-family:"Courier Prime";font-size:13px;color:var(--soft)}
+.ap h3{font-family:Syne;font-weight:700;font-size:clamp(19px,1.5vw,22px);line-height:1.15;color:var(--berry);margin:0}
+.ap p{margin:0;font-size:15px;color:var(--ink);flex:1}
+.ap .pr{display:flex;align-items:baseline;gap:8px;border-top:1px solid rgba(38,63,114,.18);padding-top:12px;font-weight:600;font-size:14px}
+.ap .pr em{flex:none;font-style:normal;font-family:Syne;font-weight:700;font-size:28px;color:var(--berry);letter-spacing:-.02em}
+@media(hover:hover){.ap:hover{transform:translateY(-6px);box-shadow:0 26px 40px -28px rgba(22,30,51,.45)}}
+.res{display:flex;flex-wrap:wrap;gap:12px;margin:-14px 0 clamp(28px,3vw,40px)}
+.res span{background:var(--berry);color:var(--ivory);border-radius:99px;padding:8px 18px;font-size:15px}
+.res b{font-family:Syne;font-size:20px;margin-right:4px}
+.conf{font-family:"Courier Prime";font-size:13px;color:var(--soft);margin:16px 0 0}
+.card.note small{display:block;font-family:"Courier Prime";font-size:12.5px;color:var(--soft);margin-bottom:8px}
+.card.note.sect{background:var(--berry);color:var(--ivory)}.card.note.sect h4{color:var(--lime)}.card.note.sect small{color:var(--peri)}
+.card.note ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.card.note li b{display:block;font-family:"Courier Prime";font-size:12px;text-transform:uppercase;color:var(--peri);font-weight:700}
+.pile.wd{aspect-ratio:4/3;align-self:center}
+
 /* decks */
 .decks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(40px,5vw,64px)}
 .deck{display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -318,14 +340,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
 
 <nav aria-label="Secciones">
   <a class="lg" href="#top">Lusi</a>
-  <div class="lk"><a href="#que-hago">Qué hago</a><a href="#casos">Casos</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#app">App</a><a href="#sobre-mi">Sobre mí</a></div>
+  <div class="lk"><a href="#aporto">Qué aporto</a><a href="#casos">Casos</a><a href="#agencia">Sectores</a><a href="#redes">Redes</a><a href="#lunea">Branding</a><a href="#app">App</a><a href="#sobre-mi">Sobre mí</a></div>
   <button type="button" class="openov">Hablemos</button>
 </nav>
 
 <header class="hero" id="top">
   <div class="stage" aria-hidden="true">
     <div class="ringw" id="ringw"><div class="spin">
-      <img style="--i:0" src="img/story-b.jpg" alt=""><img style="--i:1" src="img/car-1.jpg" alt=""><img style="--i:2" src="img/brand-cards.jpg" alt=""><img style="--i:3" src="img/paid-creatina-b.jpg" alt=""><img style="--i:4" src="img/brand-cups.jpg" alt=""><img style="--i:5" src="img/sto-2.jpg" alt=""><img style="--i:6" src="img/paid-omega-a.jpg" alt=""><img style="--i:7" src="img/brand-pattern.jpg" alt=""><img style="--i:8" src="img/story-a.jpg" alt=""><img style="--i:9" src="img/paid-creatina.jpg" alt="">
+      <img style="--i:0" src="img/fio-c1.jpg" alt=""><img style="--i:1" src="img/brand-cards.jpg" alt=""><img style="--i:2" src="img/aura-1.jpg" alt=""><img style="--i:3" src="img/fio-c3.jpg" alt=""><img style="--i:4" src="img/brand-cups.jpg" alt=""><img style="--i:5" src="img/aura-2.jpg" alt=""><img style="--i:6" src="img/fio-c5.jpg" alt=""><img style="--i:7" src="img/brand-pattern.jpg" alt=""><img style="--i:8" src="img/aura-4.jpg" alt=""><img style="--i:9" src="img/fio-c8.jpg" alt="">
     </div></div>
   </div>
   <div class="stage"><p class="tw" id="tw" aria-live="off"><span>Toda campaña <span class="hl">empieza</span> con una pregunta.</span></p></div>
@@ -340,6 +362,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <span class="tag l" style="right:9%;top:16%;--r:6deg">datos que deciden</span>
   <span class="tag p" style="left:10%;bottom:16%;--r:5deg">diseño con criterio</span>
   <span class="tag" style="right:7%;bottom:20%;--r:-5deg">campañas que se lanzan</span>
+</section>
+
+<section class="band aporta" id="aporto">
+  <div class="wrap">
+    <h2 class="title rv">Qué puedo <b>aportar</b></h2>
+    <p class="subt rv">Lo que gana tu equipo cuando entro: alguien que conecta los números con las ideas y las pone a funcionar.</p>
+    <div class="ap-grid">
+      <article class="ap rv"><small>Si necesitas</small><h3>Que los datos se conviertan en ventas</h3><p>Analizo compras, recompra y cohortes, detecto qué funciona y lo traduzco en propuestas comerciales concretas.</p><b class="pr"><em>4×</em> venta cruzada</b></article>
+      <article class="ap rv"><small>Si necesitas</small><h3>Clientes que vuelven a comprar</h3><p>Email, CRM y automatizaciones: bienvenida, postcompra, recomendación, venta cruzada y reactivación.</p><b class="pr"><em>+228</em> clientes en los packs</b></article>
+      <article class="ap rv"><small>Si necesitas</small><h3>Campañas completas sin depender de cinco personas</h3><p>Concepto, copy, diseño, vídeo, segmentación y lanzamiento. Lo hago yo y lo mido.</p><b class="pr"><em>360º</em> de la idea al dato</b></article>
+      <article class="ap rv"><small>Si necesitas</small><h3>Una marca que se reconoce en cada canal</h3><p>Identidad, redes y paid con el mismo tono, adaptado a cada sector y a cada público.</p><b class="pr"><em>8</em> sectores distintos</b></article>
+      <article class="ap rv"><small>Si necesitas</small><h3>Orden y alguien que entiende al cliente</h3><p>Calendarios, proyectos y CRM en Notion, y la mirada de quien ha vendido cara a cara.</p><b class="pr"><em>7</em> años en ventas</b></article>
+    </div>
+  </div>
 </section>
 
 <section class="band svc" id="que-hago">
@@ -362,57 +398,62 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
 <section class="mosaic" aria-label="Proyectos en movimiento">
   <div class="mrow" style="--t:80s" id="m1">
     <figure class="tile"><img src="img/brand-cups.jpg" alt=""><figcaption>LUNÉA — Branding</figcaption></figure>
-    <figure class="tile"><img src="img/story-a.jpg" alt=""><figcaption>Grow — Story puzle</figcaption></figure>
-    <figure class="tile"><img src="img/car-1.jpg" alt=""><figcaption>Grow — Carrusel</figcaption></figure>
+    <figure class="tile"><img src="img/fio-c1.jpg" alt=""><figcaption>FIO — Carrusel</figcaption></figure>
+    <figure class="tile"><img src="img/aura-1.jpg" alt=""><figcaption>Aura Nails — Carrusel</figcaption></figure>
     <figure class="tile"><img src="img/brand-palette.jpg" alt=""><figcaption>LUNÉA — Paleta</figcaption></figure>
-    <figure class="tile"><img src="img/paid-creatina-b.jpg" alt=""><figcaption>Grow — Meta Ads</figcaption></figure>
-    <figure class="tile"><img src="img/me-2.jpg" alt=""><figcaption>Evento — Contenido</figcaption></figure>
-    <figure class="tile"><img src="img/brand-cards.jpg" alt=""><figcaption>LUNÉA — Papelería</figcaption></figure>
+    <figure class="tile"><img src="img/heco-ad.jpg" alt=""><figcaption>Hecoclima — Campaña</figcaption></figure>
+    <figure class="tile"><img src="img/fio-c9.jpg" alt=""><figcaption>FIO — Comunidad</figcaption></figure>
+    <figure class="tile"><img src="img/fio-c3.jpg" alt=""><figcaption>FIO — Feed</figcaption></figure>
   </div>
   <div class="mrow rev" style="--t:90s" id="m2">
-    <figure class="tile"><img src="img/paid-omega-b.jpg" alt=""><figcaption>Grow — Omega 3+</figcaption></figure>
+    <figure class="tile"><img src="img/aura-n1.jpg" alt=""><figcaption>Aura Nails — Post</figcaption></figure>
     <figure class="tile"><img src="img/brand-pattern.jpg" alt=""><figcaption>LUNÉA — Patrón</figcaption></figure>
-    <figure class="tile"><img src="img/sto-3.jpg" alt=""><figcaption>Grow — Stories BFCM</figcaption></figure>
-    <figure class="tile"><img src="img/story-b.jpg" alt=""><figcaption>Grow — Romper el cristal</figcaption></figure>
+    <figure class="tile"><img src="img/fio-c5.jpg" alt=""><figcaption>FIO — Patrimonio</figcaption></figure>
+    <figure class="tile"><img src="img/heco-web.jpg" alt=""><figcaption>Hecoclima — Landing</figcaption></figure>
     <figure class="tile"><img src="img/brand-poppy.jpg" alt=""><figcaption>LUNÉA — Amapola</figcaption></figure>
-    <figure class="tile"><img src="img/paid-creatina-c.jpg" alt=""><figcaption>Grow — Creatina</figcaption></figure>
-    <figure class="tile"><img src="img/car-3.jpg" alt=""><figcaption>Grow — Carrusel</figcaption></figure>
+    <figure class="tile"><img src="img/aura-3.jpg" alt=""><figcaption>Aura Nails — Color</figcaption></figure>
+    <figure class="tile"><img src="img/fio-c8.jpg" alt=""><figcaption>FIO — Colección</figcaption></figure>
   </div>
 </section>
 
 <section class="band" id="casos">
   <div class="wrap">
-    <div class="head rv"><h2>Estrategia y <b>email</b><span class="it">Del dato a la bandeja de entrada</span></h2>
-      <dl class="mt"><dt>Marca</dt><dd>Grow Nutrition · Grupo Vikikos</dd><dt>Herramientas</dt><dd>Shopify, Excel, ActiveCampaign, Klaviyo</dd></dl></div>
+    <div class="head rv"><h2>Estrategia, CRM y <b>email</b><span class="it">Del dato a la bandeja de entrada</span></h2>
+      <dl class="mt"><dt>Sector</dt><dd>Ecommerce de nutrición y bienestar</dd><dt>Herramientas</dt><dd>Shopify, Excel, ActiveCampaign, Klaviyo</dd></dl></div>
     <div class="story rv">
-      <div><h3>El reto</h3><p>La marca pasaba de hablar de deporte a hablar de <b>bienestar, salud y ciencia</b>, y había que conseguir que cada cliente volviera más y llenara más la cesta.</p></div>
-      <div><h3>El enfoque</h3><p>Mirar qué compraban ya juntos los clientes y convertirlo en <b>packs</b>. El Pack Equilibrio se contó en tres emails: el problema, los ingredientes y la urgencia.</p></div>
+      <div><h3>El reto</h3><p>La marca cambiaba de posicionamiento y necesitaba que cada cliente <b>volviera más y llenara más la cesta</b>, sin entrar en una guerra de descuentos.</p></div>
+      <div><h3>El enfoque</h3><p>Mirar qué compraban ya juntos los clientes y convertirlo en <b>packs</b>. El lanzamiento se contó en tres emails: el problema, los ingredientes y la urgencia.</p></div>
       <div><h3>Qué hice yo</h3><p>Análisis de clientes, propuesta de packs, concepto de la secuencia, copy y asuntos, diseño, segmentación y automatizaciones.</p></div>
     </div>
+    <div class="res rv"><span><b data-to="4" data-suf="×" class="n">4×</b> venta cruzada</span><span><b data-to="228" data-pre="+" class="n">+228</b> clientes compraron los packs</span><span><b class="n">3</b> emails, una sola historia</span></div>
     <div class="emails rv">
-      <article class="mail"><header><b>El problema</b><span>Email 1</span></header><div class="screen" tabindex="0" aria-label="Email 1, desplázate para verlo entero"><img src="img/email-3.jpg" width="700" height="2637" alt="Email ‘A veces el cuerpo necesita recuperar’" loading="lazy"></div><p>Conecta con una sensación, no con un producto.</p></article>
-      <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header><div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email ‘Cada ingrediente está ahí por algo’" loading="lazy"></div><p>Explica el porqué de cada fórmula.</p></article>
-      <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header><div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email ‘¡Hoy termina!’" loading="lazy"></div><p>Último día y regalo como empujón.</p></article>
+      <article class="mail"><header><b>El problema</b><span>Email 1</span></header><div class="screen" tabindex="0" aria-label="Email 1, desplázate para verlo entero"><img src="img/email-3.jpg" width="700" height="2637" alt="Email 1 de la secuencia, con marca y producto difuminados" loading="lazy"></div><p>Conecta con una sensación, no con un producto.</p></article>
+      <article class="mail"><header><b>Los ingredientes</b><span>Email 2</span></header><div class="screen" tabindex="0" aria-label="Email 2, desplázate para verlo entero"><img src="img/email-4.jpg" width="700" height="2871" alt="Email 2 de la secuencia, con marca y producto difuminados" loading="lazy"></div><p>Explica el porqué de cada fórmula.</p></article>
+      <article class="mail"><header><b>La urgencia</b><span>Email 3</span></header><div class="screen" tabindex="0" aria-label="Email 3, desplázate para verlo entero"><img src="img/email-5.jpg" width="700" height="1688" alt="Email 3 de la secuencia, con marca y producto difuminados" loading="lazy"></div><p>Último día y regalo como empujón.</p></article>
     </div>
+    <p class="conf rv">Marca, producto y personas difuminados por confidencialidad.</p>
     <div class="flows rv"><span><b>Flujos:</b></span><span>Bienvenida</span><span>Postcompra</span><span>Recomendación</span><span>Venta cruzada</span><span>Reactivación</span><span>Black Friday</span><span>ManyChat</span><span>Zapier</span></div>
   </div>
 </section>
 
-<section id="ads">
+<section id="agencia">
   <div class="hs" id="hs">
     <div class="pin">
-      <div class="intro"><p class="label">Paid media y vídeo · Grow Nutrition</p><h3>Ideas que <b>paran el scroll</b></h3><p>Sigue bajando y la galería avanza sola: creatividades, stories interactivas y vídeos editados en CapCut.</p></div>
+      <div class="intro"><p class="label">Agencia, estudio y otros sectores</p><h3>Marcas de <b>todo tipo</b></h3><p>Patrimonio, energía, belleza, turismo, salud, educación y ecommerce. Sigue bajando y la galería avanza sola.</p></div>
       <div class="track" id="track">
-        <div class="card note"><h4>El pastillero, convertido en juego</h4><p>Un objeto naranja que nadie esperaba en un anuncio de suplementos.</p><p><b>Resuelve el puzle</b> y <b>Romper el cristal en caso de…</b> necesitar un extra de bienestar.</p></div>
-        <figure class="card big"><div class="pair"><img src="img/story-a.jpg" alt="Story ‘Resuelve el puzle’"><img src="img/story-b.jpg" alt="Story ‘Romper el cristal en caso de’"></div><figcaption>Stories interactivas del pastillero</figcaption></figure>
-        <figure class="card"><video src="img/bf-staycalm.mp4" poster="img/bf-staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Stay Calm Black Friday"></video><figcaption>Stay Calm · Ad BF · 15 s</figcaption></figure>
-        <figure class="card"><img src="img/paid-creatina.jpg" alt="Anuncio creatina comparativa" loading="lazy"><figcaption>Creatina · comparativa</figcaption></figure>
-        <figure class="card"><video src="img/bf-omega.mp4" poster="img/bf-omega-poster.jpg" muted loop playsinline preload="none" aria-label="Anuncio Omega 3 Black Friday"></video><figcaption>Omega 3+ · Ad BF · 15 s</figcaption></figure>
-        <figure class="card"><img src="img/paid-calm-story.jpg" alt="Anuncio Stay Calm problema y solución" loading="lazy"><figcaption>Stay Calm · problema y solución</figcaption></figure>
-        <figure class="card"><video src="img/staycalm.mp4" poster="img/staycalm-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo 360 Stay Calm"></video><figcaption>Stay Calm · 360 de producto</figcaption></figure>
-        <figure class="card"><img src="img/paid-omega-a.jpg" alt="Anuncio Omega 3 síntomas tachados" loading="lazy"><figcaption>Omega 3+ · síntomas tachados</figcaption></figure>
-        <figure class="card"><video src="img/hydra.mp4" poster="img/hydra-poster.jpg" playsinline preload="none" controls aria-label="Teaser Hydra+"></video><figcaption>Hydra+ · teaser (con sonido)</figcaption></figure>
-        <figure class="card"><img src="img/paid-creatina-c.jpg" alt="Anuncio creatina formato sobre" loading="lazy"><figcaption>Creatina · formato sobre</figcaption></figure>
+        <div class="card note"><small>Patrimonio · Propuesta 2026</small><h4>Fundación Infante de Orleans</h4><p>Una colección de aviones históricos que siguen volando. Propuse cómo contarlo en digital: <b>“Una historia que sigue volando”</b>.</p><p>Diagnóstico, paleta, tipografía, feed y un plan en cuatro fases: estrategia, redes, diseño y análisis.</p></div>
+        <figure class="card big"><img src="img/fio-p1.jpg" alt="Portada de la propuesta para la Fundación Infante de Orleans" loading="lazy"><figcaption>FIO · Portada de la propuesta</figcaption></figure>
+        <figure class="card big"><img src="img/fio-p3.jpg" alt="Paleta de color de la propuesta FIO" loading="lazy"><figcaption>FIO · Paleta con historia</figcaption></figure>
+        <figure class="card"><img src="img/fio-feed.jpg" alt="Feed de Instagram propuesto para la FIO" loading="lazy"><figcaption>FIO · Feed de Instagram</figcaption></figure>
+        <figure class="card big"><img src="img/fio-p6.jpg" alt="Plan en cuatro fases de la propuesta FIO" loading="lazy"><figcaption>FIO · Plan en 4 fases</figcaption></figure>
+        <div class="card note"><small>Energía · Plan de marketing</small><h4>Hecoclima</h4><p>Climatización eficiente para hogares y negocios. Plan de marketing completo con campaña <b>“Respira futuro”</b>, landing y catálogo interactivo.</p></div>
+        <figure class="card big"><img src="img/heco-ad.jpg" alt="Creatividad ‘Respira futuro con Hecoclima’" loading="lazy"><figcaption>Hecoclima · Campaña “Respira futuro”</figcaption></figure>
+        <figure class="card big"><img src="img/heco-web.jpg" alt="Landing de Hecoclima con formulario de diagnóstico" loading="lazy"><figcaption>Hecoclima · Landing de captación</figcaption></figure>
+        <figure class="card"><img src="img/heco-cat.jpg" alt="Catálogo interactivo de Hecoclima en tablet" loading="lazy"><figcaption>Hecoclima · Catálogo interactivo</figcaption></figure>
+        <div class="card note"><small>Belleza · Redes sociales</small><h4>Aura Nails</h4><p>Contenido para un estudio de uñas: carruseles que <b>enseñan algo útil</b> y venden sin parecer un anuncio.</p></div>
+        <figure class="card"><img src="img/aura-1.jpg" alt="Carrusel ‘Psicología del color aplicada a las uñas’" loading="lazy"><figcaption>Aura Nails · Psicología del color</figcaption></figure>
+        <figure class="card"><img src="img/aura-n1.jpg" alt="Post ‘Necesidades básicas’ de Aura Nails" loading="lazy"><figcaption>Aura Nails · Post de marca</figcaption></figure>
+        <div class="card note sect"><small>En agencia</small><h4>Y muchas más</h4><ul><li><b>Turismo</b> Riu Nere, Catamarán Ibiza, Red Peregrina</li><li><b>Salud</b> Smile Dental</li><li><b>Bienestar</b> Amber Feng Shui</li><li><b>Ecommerce</b> Reflipa</li><li><b>Educación</b> Semana de la Innovación UFV</li></ul></div>
       </div>
       <div class="bar"><i></i></div>
     </div>
@@ -422,11 +463,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
 <section class="band" id="redes" style="background:var(--paper)">
   <div class="wrap">
     <h2 class="title rv">Redes <b>sociales</b></h2>
-    <p class="subt rv">Publicaciones y stories pensadas para que cada marca hable a su manera. Toca una pila para pasar.</p>
+    <p class="subt rv">Contenido para marcas de sectores muy distintos, cada una con su propia voz. Toca una pila para pasar.</p>
     <div class="decks">
-      <div class="deck rv"><button class="pile" type="button" aria-label="Carrusel de proteína, pasar slide"><img src="img/car-1.jpg" alt="Slide 1"><img src="img/car-2.jpg" alt="Slide 2"><img src="img/car-3.jpg" alt="Slide 3"><img src="img/car-4.jpg" alt="Slide 4"><img src="img/car-5.jpg" alt="Slide 5"><img src="img/car-6.jpg" alt="Slide 6"></button><p><b>Grow — Carrusel proteína</b><small class="ct">1/6</small></p></div>
-      <div class="deck rv"><button class="pile tall" type="button" aria-label="Stories BFCM, pasar story"><img src="img/sto-1.jpg" alt="Story piel"><img src="img/sto-2.jpg" alt="Story calma"><img src="img/sto-3.jpg" alt="Story defensas"><img src="img/sto-4.jpg" alt="Story músculo"></button><p><b>Grow — Stories BFCM</b><small class="ct">1/4</small></p></div>
-      <div class="deck rv"><button class="pile tall" type="button" aria-label="Anuncios, pasar pieza"><img src="img/paid-creatina-b.jpg" alt="Creatina una toma cada día"><img src="img/paid-omega-b.jpg" alt="Omega 3 bote abierto"><img src="img/paid-creatina.jpg" alt="Creatina comparativa"><img src="img/paid-calm-story.jpg" alt="Stay Calm"></button><p><b>Grow — Meta Ads</b><small class="ct">1/4</small></p></div>
+      <div class="deck rv"><button class="pile" type="button" aria-label="Carrusel FIO, pasar pieza"><img src="img/fio-c1.jpg" alt="Slide 1"><img src="img/fio-c2.jpg" alt="Slide 2"><img src="img/fio-c3.jpg" alt="Slide 3"><img src="img/fio-c4.jpg" alt="Slide 4"><img src="img/fio-c5.jpg" alt="Slide 5"><img src="img/fio-c6.jpg" alt="Slide 6"><img src="img/fio-c7.jpg" alt="Slide 7"><img src="img/fio-c8.jpg" alt="Slide 8"><img src="img/fio-c9.jpg" alt="Slide 9"></button><p><b>FIO — Carrusel patrimonio</b><small class="ct">1/9</small></p></div>
+      <div class="deck rv"><button class="pile" type="button" aria-label="Carrusel Aura Nails, pasar pieza"><img src="img/aura-1.jpg" alt="Slide 1"><img src="img/aura-2.jpg" alt="Slide 2"><img src="img/aura-3.jpg" alt="Slide 3"><img src="img/aura-4.jpg" alt="Slide 4"><img src="img/aura-5.jpg" alt="Slide 5"></button><p><b>Aura Nails — Psicología del color</b><small class="ct">1/5</small></p></div>
+      <div class="deck rv"><button class="pile wd" type="button" aria-label="Hecoclima, pasar pieza"><img src="img/heco-ad.jpg" alt="Creatividad Respira futuro"><img src="img/heco-web.jpg" alt="Landing"><img src="img/heco-cat.jpg" alt="Catálogo interactivo"></button><p><b>Hecoclima — Campaña y web</b><small class="ct">1/3</small></p></div>
       <div class="deck rv"><button class="pile lu" type="button" aria-label="LUNÉA, pasar pieza"><img src="img/brand-pattern.jpg" alt="Patrón LUNÉA"><img src="img/brand-cards.jpg" alt="Tarjetas"><img src="img/brand-palette.jpg" alt="Paleta"><img src="img/brand-poppy.jpg" alt="Amapola"></button><p><b>LUNÉA — Lanzamiento</b><small class="ct">1/4</small></p></div>
     </div>
     <p class="hint" style="margin-top:34px">En agencia también llevé Red Peregrina, Riu Nere, Smile Dental, Catamarán Ibiza, Amber Feng Shui y Reflipa.</p>
@@ -436,12 +477,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
 <section class="band datos" id="datos">
   <div class="wrap">
     <h2 class="title rv">Impacto en <b>negocio</b></h2>
-    <p class="subt rv">Mis testimonios favoritos: lo que pasa cuando los datos se convierten en propuestas comerciales.</p>
+    <p class="subt rv">Datos, no promesas: lo que pasa cuando el análisis se convierte en propuestas comerciales.</p>
     <div class="scal">
-      <div class="sc s1 rv" style="--r:-6deg"><div><b class="n" data-to="4" data-suf="×">4×</b><span>más venta cruzada con la nueva estrategia de packs</span><i>Estrategia comercial</i></div></div>
-      <div class="sc s2 rv" style="--r:4deg"><div><b class="n" data-to="228" data-pre="+">+228</b><span>clientes han comprado los packs que propuse</span><i>Lanzamiento</i></div></div>
-      <div class="sc s3 rv" style="--r:-3deg"><div><b class="n">360º</b><span>del dato a la campaña: análisis, propuesta, creatividad y medición</span><i>Visión completa</i></div></div>
-      <div class="sc s4 rv" style="--r:7deg"><div><b class="n" style="font-size:clamp(30px,3vw,42px)">¿Y si…?</b><span>La pregunta con la que empieza cada propuesta</span><i>Lusi · método</i></div></div>
+      <div class="sc s1 rv" style="--r:-6deg"><div><b class="n" data-to="4" data-suf="×">4×</b><span>más venta cruzada con la estrategia de packs que propuse</span><i>Estrategia comercial</i></div></div>
+      <div class="sc s2 rv" style="--r:4deg"><div><b class="n" data-to="228" data-pre="+">+228</b><span>clientes compraron los packs en su lanzamiento</span><i>CRM y email</i></div></div>
+      <div class="sc s3 rv" style="--r:-3deg"><div><b class="n" data-to="10" data-pre="+">+10</b><span>marcas y proyectos en 8 sectores distintos</span><i>Versatilidad</i></div></div>
+      <div class="sc s4 rv" style="--r:7deg"><div><b class="n" data-to="7">7</b><span>años en ventas, cara a cara con el cliente</span><i>Base comercial</i></div></div>
     </div>
   </div>
 </section>
@@ -509,8 +550,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
         <li><div><b>Orden</b><br><span>Proyectos y clientes bajo control con mi sistema en Notion.</span></div></li>
         <li><div><b>Evolución</b><br><span>Medir, aprender y volver a probar.</span></div></li>
       </ul>
-      <div class="me"><figure><img src="img/me-1.jpg" alt="Lusi grabando con el móvil en un evento" loading="lazy"></figure><figure><img src="img/me-2.jpg" alt="Lusi grabando a una ponente" loading="lazy"></figure></div>
-      <p class="cap">Grabando contenido en un evento. También salgo del Figma.</p>
     </div>
   </div>
 </section>
@@ -519,9 +558,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <div class="wrap">
     <div class="head rv"><h2>Experiencia<span class="it">De la agencia a la marca, con estudio propio</span></h2><p style="margin:0;max-width:46ch;color:var(--soft)">Visión <b>analítica</b> y orientada a resultados, con <b>sensibilidad creativa</b>.</p></div>
     <ol class="tl rv">
-      <li><span>Actualidad</span><div><h3>Marketing Specialist · Grow Nutrition</h3><p>Grupo Vikikos. Reposicionamiento, estrategia de producto y packs, email y automatización, paid media, contenido y vídeo, análisis de clientes, Shopify y TikTok Shop.</p></div></li>
+      <li><span>Actualidad</span><div><h3>Marketing Specialist · Ecommerce de bienestar</h3><p>Estrategia de producto y packs, CRM, email y automatización, paid media, contenido, análisis de clientes y ecommerce.</p></div></li>
       <li><span>2025 – 2026</span><div><h3>Marketing digital · SMH Marketing &amp; Lambda</h3><p>Agencia, de prácticas a equipo. Redes de varios clientes, creatividades y copies para Meta Ads, apoyo en Google Ads, WordPress, SEO, leads y la Semana de la Innovación de la Universidad Francisco de Vitoria.</p></div></li>
-      <li><span>Proyecto propio</span><div><h3>Fundadora · LUNÉA STUDIO</h3><p>Identidad completa, catálogo de servicios y paquetes, y CRM en Notion.</p></div></li>
+      <li><span>Proyecto propio</span><div><h3>Fundadora · LUNÉA STUDIO</h3><p>Identidad completa, catálogo de servicios y CRM en Notion. Propuestas para clientes como la Fundación Infante de Orleans.</p></div></li>
       <li><span>Antes</span><div><h3>Ámbito comercial · unos 7 años</h3><p>La base de cómo pienso el marketing: entender qué necesita quien compra.</p></div></li>
       <li><span>Formación</span><div><h3>Grado en Marketing · Universidad Internacional de Valencia</h3><p>Especialización en Project Management. TFG: plan de marketing para Hecoclima.</p></div></li>
     </ol>
